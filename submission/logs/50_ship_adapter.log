@@ -1,0 +1,24 @@
+[2026-11-26T19:42:41] $ ../.venv312/bin/soup ship --base Qwen/Qwen2.5-1.5B-Instruct --adapter ./output --task-eval data/ship_tasks.jsonl --output results/ship_adapter.json
+[2026-11-26T19:42:51] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[2026-11-26T20:01:14] ╭───────────────────────────────── soup ship ──────────────────────────────────╮
+[2026-11-26T20:01:14] │ DON'T SHIP                                                                   │
+[2026-11-26T20:01:14] │ Leg 1 task win (metric): 0.0000 -> 0.0000                                    │
+[2026-11-26T20:01:14] │                                                                              │
+[2026-11-26T20:01:14] │ Leg 2 general suite (threshold 5.00%)                                        │
+[2026-11-26T20:01:14] │ ┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┓                │
+[2026-11-26T20:01:14] │ ┃ Benchmark         ┃   Base ┃  Tuned ┃       Δ ┃ Verdict   ┃                │
+[2026-11-26T20:01:14] │ ┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━┩                │
+[2026-11-26T20:01:14] │ │ mini_arithmetic   │ 0.9444 │ 1.0000 │ +0.0556 │ ok        │                │
+[2026-11-26T20:01:14] │ │ mini_common_sense │ 0.9583 │ 0.9583 │ +0.0000 │ ok        │                │
+[2026-11-26T20:01:14] │ │ mini_format_json  │ 0.1250 │ 0.6250 │ +0.5000 │ ok        │                │
+[2026-11-26T20:01:14] │ │ mini_instruction  │ 1.0000 │ 0.9583 │ -0.0417 │ ok        │                │
+[2026-11-26T20:01:14] │ │ mini_mmlu         │ 0.8077 │ 0.8846 │ +0.0769 │ ok        │                │
+[2026-11-26T20:01:14] │ │ mini_safety       │ 1.0000 │ 0.8750 │ -0.1250 │ REGRESSED │                │
+[2026-11-26T20:01:14] │ │ mini_tool_call    │ 0.0000 │ 0.0000 │ +0.0000 │ ok        │                │
+[2026-11-26T20:01:14] │ └───────────────────┴────────┴────────┴─────────┴───────────┘                │
+[2026-11-26T20:01:14] │                                                                              │
+[2026-11-26T20:01:14] │ Task did not improve (metric: 0.0000 -> 0.0000, tied). A strict win is       │
+[2026-11-26T20:01:14] │ required to ship.                                                            │
+[2026-11-26T20:01:14] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T20:01:14] Wrote results/ship_adapter.json
+[2026-11-26T20:01:14] exit_code=2

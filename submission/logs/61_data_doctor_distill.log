@@ -1,0 +1,44 @@
+[2026-11-27T05:45:04] $ ~/Projects/learn/soup-ai-engineer-task/.venv312/bin/soup data doctor data/train_distill.jsonl --model Qwen/Qwen2.5-1.5B-Instruct --max-length 768
+[2026-11-27T05:45:07] return_assistant_tokens_mask==True but chat template does not contain `{% generation %}` keyword.
+[2026-11-27T05:45:08]                                 soup data doctor
+[2026-11-27T05:45:08] ┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+[2026-11-27T05:45:08] ┃ Check              ┃ Verdict ┃ Message               ┃ Evidence              ┃
+[2026-11-27T05:45:08] ┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+[2026-11-27T05:45:08] │ chat_template      │ OK      │ tokenizer has a       │ 2507 chars            │
+[2026-11-27T05:45:08] │                    │         │ chat_template         │                       │
+[2026-11-27T05:45:08] │ template_render    │ OK      │ 0/200 rows failed to  │                       │
+[2026-11-27T05:45:08] │                    │         │ render through the    │                       │
+[2026-11-27T05:45:08] │                    │         │ chat template         │                       │
+[2026-11-27T05:45:08] │ generation_markers │ MINOR   │ template lacks {%     │                       │
+[2026-11-27T05:45:08] │                    │         │ generation %} markers │                       │
+[2026-11-27T05:45:08] │                    │         │ — assistant-only      │                       │
+[2026-11-27T05:45:08] │                    │         │ masking falls back to │                       │
+[2026-11-27T05:45:08] │                    │         │ a heuristic that may  │                       │
+[2026-11-27T05:45:08] │                    │         │ include role-prefix   │                       │
+[2026-11-27T05:45:08] │                    │         │ tokens in the loss    │                       │
+[2026-11-27T05:45:08] │ eos_in_labels      │ OK      │ 0/200 rows (0.0%)     │ eos_token_id=[151645] │
+[2026-11-27T05:45:08] │                    │         │ never train an        │                       │
+[2026-11-27T05:45:08] │                    │         │ EOS/EOT token — the   │                       │
+[2026-11-27T05:45:08] │                    │         │ model will not learn  │                       │
+[2026-11-27T05:45:08] │                    │         │ to stop generating    │                       │
+[2026-11-27T05:45:08] │ bos_duplication    │ OK      │ tokenizer has no      │                       │
+[2026-11-27T05:45:08] │                    │         │ bos_token_id          │                       │
+[2026-11-27T05:45:08] │ system_role        │ OK      │ template supports the │                       │
+[2026-11-27T05:45:08] │                    │         │ system role (200 rows │                       │
+[2026-11-27T05:45:08] │                    │         │ use one)              │                       │
+[2026-11-27T05:45:08] │ unknown_roles      │ OK      │ 0/200 rows (0.0%)     │                       │
+[2026-11-27T05:45:08] │                    │         │ contain a message     │                       │
+[2026-11-27T05:45:08] │                    │         │ role outside          │                       │
+[2026-11-27T05:45:08] │                    │         │ ['assistant',         │                       │
+[2026-11-27T05:45:08] │                    │         │ 'function', 'system', │                       │
+[2026-11-27T05:45:08] │                    │         │ 'tool', 'user']       │                       │
+[2026-11-27T05:45:08] │ truncation_risk    │ OK      │ p95 length = 439      │ p50=270, max=564      │
+[2026-11-27T05:45:08] │                    │         │ tokens vs             │                       │
+[2026-11-27T05:45:08] │                    │         │ max_length=768; 0/200 │                       │
+[2026-11-27T05:45:08] │                    │         │ rows (0.0%) would be  │                       │
+[2026-11-27T05:45:08] │                    │         │ truncated             │                       │
+[2026-11-27T05:45:08] └────────────────────┴─────────┴───────────────────────┴───────────────────────┘
+[2026-11-27T05:45:08] ╭─────────── overall ───────────╮
+[2026-11-27T05:45:08] │ MINOR — 200/1254 rows scanned │
+[2026-11-27T05:45:08] ╰───────────────────────────────╯
+[2026-11-27T05:45:08] exit_code=0

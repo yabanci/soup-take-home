@@ -1,0 +1,492 @@
+{
+  "args": {
+    "base": "Qwen/Qwen2.5-1.5B-Instruct",
+    "base_q4": "./base_q4",
+    "adapter": "./ctrl_noise",
+    "merged": "./merged_ctrl_noise",
+    "q4": "./merged_ctrl_noise-q4",
+    "eval": "data/eval.jsonl",
+    "out": "results/verify_ctrl_noise.json",
+    "n_nll": 100,
+    "n_gen": 20,
+    "max_new_tokens": 400
+  },
+  "errors": {},
+  "runtime": "mlx 0.32.4",
+  "weights": {
+    "summary": {
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "up_proj",
+        "gate_proj",
+        "down_proj",
+        "o_proj",
+        "q_proj",
+        "k_proj",
+        "v_proj"
+      ],
+      "adapter_modules": 196,
+      "adapter_modules_all_zero": 0,
+      "merged_target_tensors_found": 196,
+      "nontarget_tensors_changed": [],
+      "nontarget_tensors_changed_count": 0,
+      "tensors_missing_in_base": [],
+      "elements_changed_by_dtype_cast": 251985,
+      "merged_dtype": "torch.float16",
+      "base_dtype": "torch.bfloat16",
+      "median_rel_delta": 0.00587079138495028,
+      "min_rel_delta": 0.002476310357451439,
+      "max_rel_delta": 0.009326010011136532,
+      "median_expected_rel_delta": 0.005869042128324509,
+      "min_expected_rel_delta": 0.002470270497724414,
+      "max_expected_rel_delta": 0.009324077516794205,
+      "median_retention": 1.0004138946533203,
+      "min_retention": 1.0001355409622192,
+      "max_retention": 1.0024526119232178,
+      "median_cos_actual_expected": 0.999661773443222,
+      "min_cos_actual_expected": 0.9980947375297546,
+      "max_cos_actual_expected": 1.0008940696716309,
+      "median_frac_update_lost": 0.03746202401816845,
+      "min_frac_update_lost": 0.0243555698543787,
+      "max_frac_update_lost": 0.09065108746290207
+    },
+    "per_tensor_sample": [
+      {
+        "tensor": "model.layers.0.mlp.down_proj.weight",
+        "rel_delta": 0.0028114437591284513,
+        "expected_rel_delta": 0.002806598087772727,
+        "retention": 1.001726508140564,
+        "cos_actual_expected": 0.9995028376579285,
+        "frac_update_lost": 0.08024117350578308
+      },
+      {
+        "tensor": "model.layers.10.mlp.down_proj.weight",
+        "rel_delta": 0.0027241611387580633,
+        "expected_rel_delta": 0.0027189990505576134,
+        "retention": 1.0018985271453857,
+        "cos_actual_expected": 0.9992690086364746,
+        "frac_update_lost": 0.08124760538339615
+      },
+      {
+        "tensor": "model.layers.12.mlp.down_proj.weight",
+        "rel_delta": 0.002793194493278861,
+        "expected_rel_delta": 0.0027882312424480915,
+        "retention": 1.0017800331115723,
+        "cos_actual_expected": 0.9994354248046875,
+        "frac_update_lost": 0.07905033975839615
+      },
+      {
+        "tensor": "model.layers.14.mlp.down_proj.weight",
+        "rel_delta": 0.002741499338299036,
+        "expected_rel_delta": 0.0027365118730813265,
+        "retention": 1.001822590827942,
+        "cos_actual_expected": 0.9993652701377869,
+        "frac_update_lost": 0.0803803950548172
+      },
+      {
+        "tensor": "model.layers.16.mlp.down_proj.weight",
+        "rel_delta": 0.00275293062441051,
+        "expected_rel_delta": 0.0027481194119900465,
+        "retention": 1.0017507076263428,
+        "cos_actual_expected": 0.9994012117385864,
+        "frac_update_lost": 0.08057977259159088
+      },
+      {
+        "tensor": "model.layers.18.mlp.down_proj.weight",
+        "rel_delta": 0.0026590728666633368,
+        "expected_rel_delta": 0.0026540004182606936,
+        "retention": 1.0019112825393677,
+        "cos_actual_expected": 0.9992165565490723,
+        "frac_update_lost": 0.08344719558954239
+      },
+      {
+        "tensor": "model.layers.2.mlp.down_proj.weight",
+        "rel_delta": 0.0027712900191545486,
+        "expected_rel_delta": 0.0027663479559123516,
+        "retention": 1.001786470413208,
+        "cos_actual_expected": 0.9993680715560913,
+        "frac_update_lost": 0.08067459613084793
+      },
+      {
+        "tensor": "model.layers.21.mlp.down_proj.weight",
+        "rel_delta": 0.0026457791682332754,
+        "expected_rel_delta": 0.0026402403600513935,
+        "retention": 1.0020978450775146,
+        "cos_actual_expected": 0.9990774393081665,
+        "frac_update_lost": 0.08418717235326767
+      },
+      {
+        "tensor": "model.layers.23.mlp.down_proj.weight",
+        "rel_delta": 0.002584266709163785,
+        "expected_rel_delta": 0.002578341867774725,
+        "retention": 1.0022978782653809,
+        "cos_actual_expected": 0.998911440372467,
+        "frac_update_lost": 0.08634570986032486
+      },
+      {
+        "tensor": "model.layers.25.mlp.down_proj.weight",
+        "rel_delta": 0.0025490589905530214,
+        "expected_rel_delta": 0.002542822388932109,
+        "retention": 1.0024526119232178,
+        "cos_actual_expected": 0.9987916946411133,
+        "frac_update_lost": 0.0880722776055336
+      },
+      {
+        "tensor": "model.layers.27.mlp.down_proj.weight",
+        "rel_delta": 0.00278201000764966,
+        "expected_rel_delta": 0.002777514047920704,
+        "retention": 1.0016186237335205,
+        "cos_actual_expected": 0.9994580149650574,
+        "frac_update_lost": 0.07908586412668228
+      },
+      {
+        "tensor": "model.layers.4.mlp.down_proj.weight",
+        "rel_delta": 0.002883382374420762,
+        "expected_rel_delta": 0.0028786747716367245,
+        "retention": 1.0016354322433472,
+        "cos_actual_expected": 0.9995853900909424,
+        "frac_update_lost": 0.0775488018989563
+      },
+      {
+        "tensor": "model.layers.6.mlp.down_proj.weight",
+        "rel_delta": 0.0027852682396769524,
+        "expected_rel_delta": 0.002780152717605233,
+        "retention": 1.0018399953842163,
+        "cos_actual_expected": 0.9994087219238281,
+        "frac_update_lost": 0.08098064363002777
+      },
+      {
+        "tensor": "model.layers.8.mlp.down_proj.weight",
+        "rel_delta": 0.0027461035642772913,
+        "expected_rel_delta": 0.00274098152294755,
+        "retention": 1.0018686056137085,
+        "cos_actual_expected": 0.9993311166763306,
+        "frac_update_lost": 0.08142627775669098
+      }
+    ]
+  },
+  "quant": {
+    "summary": {
+      "quantizer": "mlx affine int4, group 64",
+      "linear4bit_tensors": 196,
+      "unquantized_2d_weights": [],
+      "quantized_but_untouched_by_lora": [
+        "model.embed_tokens.weight"
+      ],
+      "closer_to_merged_than_base": 196,
+      "median_quant_noise_rel": 0.09427827596664429,
+      "min_quant_noise_rel": 0.09138165414333344,
+      "median_signal_rel": 0.00587203074246645,
+      "min_signal_rel": 0.0024768097791820765,
+      "median_signal_survival_cos": 0.14558710902929306,
+      "min_signal_survival_cos": 0.09241483360528946,
+      "median_signal_survival_norm_ratio": 6.869877815246582,
+      "min_signal_survival_norm_ratio": 5.475897789001465,
+      "median_frac_codes_changed_vs_quantized_base": 0.1343441903591156,
+      "min_frac_codes_changed_vs_quantized_base": 0.06093750149011612,
+      "median_signal_to_quant_noise": 0.06219346599374433
+    },
+    "per_tensor_sample": [
+      {
+        "tensor": "model.layers.9.self_attn.v_proj.weight",
+        "quant_noise_rel": 0.09391981363296509,
+        "signal_rel": 0.0067572686821222305,
+        "dist_to_merged_rel": 0.09391981363296509,
+        "dist_to_base_rel": 0.09415734559297562,
+        "signal_survival_cos": 0.15266534686088562,
+        "signal_survival_norm_ratio": 6.367695331573486,
+        "frac_codes_changed_vs_quantized_base": 0.1413777768611908
+      },
+      {
+        "tensor": "model.layers.4.self_attn.k_proj.weight",
+        "quant_noise_rel": 0.09228581935167313,
+        "signal_rel": 0.0051915086805820465,
+        "dist_to_merged_rel": 0.09228581935167313,
+        "dist_to_base_rel": 0.09242874383926392,
+        "signal_survival_cos": 0.13726158440113068,
+        "signal_survival_norm_ratio": 7.151994228363037,
+        "frac_codes_changed_vs_quantized_base": 0.1225179061293602
+      },
+      {
+        "tensor": "model.layers.27.mlp.down_proj.weight",
+        "quant_noise_rel": 0.09706639498472214,
+        "signal_rel": 0.002782433060929179,
+        "dist_to_merged_rel": 0.09706639498472214,
+        "dist_to_base_rel": 0.09712187945842743,
+        "signal_survival_cos": 0.09715090692043304,
+        "signal_survival_norm_ratio": 10.383722305297852,
+        "frac_codes_changed_vs_quantized_base": 0.06481701135635376
+      },
+      {
+        "tensor": "model.layers.24.mlp.down_proj.weight",
+        "quant_noise_rel": 0.09242386370897293,
+        "signal_rel": 0.002542798640206456,
+        "dist_to_merged_rel": 0.09242386370897293,
+        "dist_to_base_rel": 0.09247814863920212,
+        "signal_survival_cos": 0.09486730396747589,
+        "signal_survival_norm_ratio": 10.662616729736328,
+        "frac_codes_changed_vs_quantized_base": 0.06385498493909836
+      },
+      {
+        "tensor": "model.layers.22.mlp.gate_proj.weight",
+        "quant_noise_rel": 0.09571200609207153,
+        "signal_rel": 0.005896765738725662,
+        "dist_to_merged_rel": 0.09571200609207153,
+        "dist_to_base_rel": 0.09590510278940201,
+        "signal_survival_cos": 0.14477957785129547,
+        "signal_survival_norm_ratio": 6.910014629364014,
+        "frac_codes_changed_vs_quantized_base": 0.1330682784318924
+      },
+      {
+        "tensor": "model.layers.15.mlp.up_proj.weight",
+        "quant_noise_rel": 0.09444090723991394,
+        "signal_rel": 0.00595881836488843,
+        "dist_to_merged_rel": 0.09444090723991394,
+        "dist_to_base_rel": 0.09464333206415176,
+        "signal_survival_cos": 0.14526915550231934,
+        "signal_survival_norm_ratio": 6.898065090179443,
+        "frac_codes_changed_vs_quantized_base": 0.13021183013916016
+      },
+      {
+        "tensor": "model.layers.5.self_attn.q_proj.weight",
+        "quant_noise_rel": 0.0967164933681488,
+        "signal_rel": 0.0056685274466872215,
+        "dist_to_merged_rel": 0.0967164933681488,
+        "dist_to_base_rel": 0.0968765914440155,
+        "signal_survival_cos": 0.14314843714237213,
+        "signal_survival_norm_ratio": 6.964029788970947,
+        "frac_codes_changed_vs_quantized_base": 0.1437445729970932
+      },
+      {
+        "tensor": "model.layers.17.mlp.gate_proj.weight",
+        "quant_noise_rel": 0.09530429542064667,
+        "signal_rel": 0.005999223329126835,
+        "dist_to_merged_rel": 0.09530429542064667,
+        "dist_to_base_rel": 0.09550563991069794,
+        "signal_survival_cos": 0.14684738218784332,
+        "signal_survival_norm_ratio": 6.836873531341553,
+        "frac_codes_changed_vs_quantized_base": 0.13639962673187256
+      },
+      {
+        "tensor": "model.layers.16.mlp.down_proj.weight",
+        "quant_noise_rel": 0.09596432745456696,
+        "signal_rel": 0.0027533804532140493,
+        "dist_to_merged_rel": 0.09596432745456696,
+        "dist_to_base_rel": 0.09602095186710358,
+        "signal_survival_cos": 0.09687153995037079,
+        "signal_survival_norm_ratio": 10.3489990234375,
+        "frac_codes_changed_vs_quantized_base": 0.06410261243581772
+      },
+      {
+        "tensor": "model.layers.1.mlp.down_proj.weight",
+        "quant_noise_rel": 0.09525613486766815,
+        "signal_rel": 0.0026383809745311737,
+        "dist_to_merged_rel": 0.09525613486766815,
+        "dist_to_base_rel": 0.09531182795763016,
+        "signal_survival_cos": 0.09401343762874603,
+        "signal_survival_norm_ratio": 10.635034561157227,
+        "frac_codes_changed_vs_quantized_base": 0.06137463077902794
+      },
+      {
+        "tensor": "model.layers.20.mlp.down_proj.weight",
+        "quant_noise_rel": 0.09456777572631836,
+        "signal_rel": 0.002604926936328411,
+        "dist_to_merged_rel": 0.09456777572631836,
+        "dist_to_base_rel": 0.09462334960699081,
+        "signal_survival_cos": 0.0941668227314949,
+        "signal_survival_norm_ratio": 10.694136619567871,
+        "frac_codes_changed_vs_quantized_base": 0.06166062504053116
+      },
+      {
+        "tensor": "model.layers.21.mlp.up_proj.weight",
+        "quant_noise_rel": 0.09423960000276566,
+        "signal_rel": 0.0058766622096300125,
+        "dist_to_merged_rel": 0.09423960000276566,
+        "dist_to_base_rel": 0.09443585574626923,
+        "signal_survival_cos": 0.14393077790737152,
+        "signal_survival_norm_ratio": 6.929811477661133,
+        "frac_codes_changed_vs_quantized_base": 0.12878534197807312
+      },
+      {
+        "tensor": "model.layers.10.mlp.down_proj.weight",
+        "quant_noise_rel": 0.09574674814939499,
+        "signal_rel": 0.002724613528698683,
+        "dist_to_merged_rel": 0.09574674814939499,
+        "dist_to_base_rel": 0.0958041101694107,
+        "signal_survival_cos": 0.09641759842634201,
+        "signal_survival_norm_ratio": 10.439205169677734,
+        "frac_codes_changed_vs_quantized_base": 0.0641159787774086
+      },
+      {
+        "tensor": "model.layers.1.self_attn.q_proj.weight",
+        "quant_noise_rel": 0.09249865263700485,
+        "signal_rel": 0.005259515717625618,
+        "dist_to_merged_rel": 0.09249865263700485,
+        "dist_to_base_rel": 0.09264294803142548,
+        "signal_survival_cos": 0.1392369121313095,
+        "signal_survival_norm_ratio": 7.159295082092285,
+        "frac_codes_changed_vs_quantized_base": 0.1314934641122818
+      }
+    ]
+  },
+  "behavior": {
+    "n": 100,
+    "mean_nll": {
+      "base": 0.7358621498942375,
+      "merged": 0.7315737694501877,
+      "q4": 0.8129667535424232,
+      "base_q4": 0.8146160992980004
+    },
+    "paired_nll_diff": {
+      "merged-base": {
+        "mean": -0.004288380444049836,
+        "ci95": [
+          -0.005655320361256599,
+          -0.0030197137966752052
+        ],
+        "frac_improved": 0.77
+      },
+      "q4-base_q4": {
+        "mean": -0.0016493457555770874,
+        "ci95": [
+          -0.006542463321238756,
+          0.003154166741296649
+        ],
+        "frac_improved": 0.54
+      },
+      "q4-merged": {
+        "mean": 0.08139298409223557,
+        "ci95": [
+          0.07079799473285675,
+          0.09238862246274948
+        ],
+        "frac_improved": 0.05
+      },
+      "base_q4-base": {
+        "mean": 0.07875394940376282,
+        "ci95": [
+          0.0675671324133873,
+          0.0902404710650444
+        ],
+        "frac_improved": 0.06
+      }
+    },
+    "mean_kl": {
+      "merged||base": 0.0008111904122051782,
+      "q4||merged": 0.0924626406468451,
+      "base_q4||base": 0.10069808702915907,
+      "q4||base_q4": 0.012317995941266417
+    },
+    "nonfinite_logits": {
+      "base": 0,
+      "merged": 0,
+      "q4": 0,
+      "base_q4": 0
+    }
+  },
+  "generation": {
+    "metrics": {
+      "base": {
+        "format_rate": 0.65,
+        "acc_strict": 0.5,
+        "acc_lastnum": 0.7,
+        "stop_rate": 1.0,
+        "mean_len": 211.4,
+        "gen_tok_per_s": 45.791623534869274,
+        "seconds": 92.33129715919495
+      },
+      "merged": {
+        "format_rate": 0.65,
+        "acc_strict": 0.4,
+        "acc_lastnum": 0.6,
+        "stop_rate": 1.0,
+        "mean_len": 209.1,
+        "gen_tok_per_s": 45.761710520208204,
+        "seconds": 91.38644409179688
+      },
+      "q4": {
+        "format_rate": 0.75,
+        "acc_strict": 0.6,
+        "acc_lastnum": 0.6,
+        "stop_rate": 1.0,
+        "mean_len": 186.9,
+        "gen_tok_per_s": 140.83834113770922,
+        "seconds": 26.541068077087402
+      },
+      "base_q4": {
+        "format_rate": 0.6,
+        "acc_strict": 0.4,
+        "acc_lastnum": 0.55,
+        "stop_rate": 1.0,
+        "mean_len": 186.35,
+        "gen_tok_per_s": 141.3522636473724,
+        "seconds": 26.366751432418823
+      },
+      "discordant_merged_vs_base": {
+        "only_first_correct": 0,
+        "only_second_correct": 2
+      },
+      "discordant_q4_vs_base_q4": {
+        "only_first_correct": 5,
+        "only_second_correct": 1
+      },
+      "discordant_q4_vs_merged": {
+        "only_first_correct": 6,
+        "only_second_correct": 2
+      }
+    },
+    "samples": {
+      "base": [
+        "First, let's find out how much Samantha has. Since Samantha has $25 more than Carmen, and Carmen has $100, we calculate:\n\n\\[ \\text{Samantha's money} = \\text{Carmen's money} + 25 \\]\n\\[ \\text{Samantha's money} = 100 + 25 \\]\n\\[ \\text{Samantha's money} = 125 \\]\n\nNext, we calculate how much Daisy has. Since Daisy has $50 more than Samantha, we add $50 to Samantha's amount:\n\n\\[ \\text{Daisy's money} = \\text{Samantha's money} + 50 \\]\n\\[ \\text{Daisy's money} = 125 + 50 \\]\n\\[ \\text{Daisy's money} = 175 \\]\n\nNow, to find out how much all three girls have combined, we add up their individual amounts:\n\n\\[ \\text{Total money} = \\text{Carmen's money} + \\text{Samantha's money} + \\text{Daisy's money} \\]\n\\[ \\text{Total money} = 100 + 125 + 175 \\]\n\\[ \\text{Total money} = 400 \\]\n\nSo, all three girls have combined $400. #### 400",
+        "First, let's determine how long it takes the dog to eat the sausages. The cat takes 30 minutes, and the dog takes \\(\\frac{2}{3}\\) of that time. So, we calculate:\n\n\\[\n\\text{Dog's time} = 30 \\times \\frac{2}{3} = 20 \\text{ minutes}\n\\]\n\nNext, we find the total time both the cat and the dog take to eat the sausages together:\n\n\\[\n\\text{Total time} = \\text{Cat's time} + \\text{Dog's time} = 30 + 20 = 50 \\text{ minutes}\n\\]\n\nTo find the average time, we divide the total time by 2:\n\n\\[\n\\text{Average time} = \\frac{\\text{Total time}}{2} = \\frac{50}{2} = 25 \\text{ minutes}\n\\]\n\n#### 25",
+        "Let's denote the ages of the children as follows:\n- Akbar: 3 years\n- Alessandro: 4 years\n- Helene: \\( H \\) years\n- Wilfred: \\( W \\) years\n\nWe know the total age of the children is 20:\n\\[ 3 + 4 + H + W = 20 \\]\n\\[ 7 + H + W = 20 \\]\n\\[ H + W = 13 \\]\n\nWe also know that Helene is twice as old as the average age of the group. The average age of the group is:\n\\[ \\text{Average age} = \\frac{3 + 4 + H + W}{4} = \\frac{7 + H + W}{4} \\]\n\nSince Helene is twice the average age:\n\\[ H = 2 \\times \\frac{7 + H + W}{4} \\]\n\\[ 4H = 2(7 + H + W) \\]\n\\[ 4H = 14 + 2H + 2W \\]\n\\[ 2H = 14 + 2W \\]\n\\[ H = 7 + W \\]\n\nNow we substitute \\( H = 7 + W \\) into the equation \\( H + W = 13 \\):\n\\[ (7 + W) + W = 13 \\]\n\\[ 7 + 2W = 13 \\]\n\\[ 2W = 6 \\]\n\\[ W = 3 \\]\n\nSo, the age of Wilfred is \\( \\boxed{3} \\)."
+      ],
+      "merged": [
+        "First, let's find out how much Samantha has. Since Samantha has $25 more than Carmen, and Carmen has $100, we calculate:\n\n\\[ \\text{Samantha's money} = \\text{Carmen's money} + 25 \\]\n\\[ \\text{Samantha's money} = 100 + 25 \\]\n\\[ \\text{Samantha's money} = 125 \\]\n\nNext, we calculate how much Daisy has. Since Daisy has $50 more than Samantha, we add $50 to Samantha's amount:\n\n\\[ \\text{Daisy's money} = \\text{Samantha's money} + 50 \\]\n\\[ \\text{Daisy's money} = 125 + 50 \\]\n\\[ \\text{Daisy's money} = 175 \\]\n\nNow, to find out how much all three girls have combined, we add up their individual amounts:\n\n\\[ \\text{Total money} = \\text{Carmen's money} + \\text{Samantha's money} + \\text{Daisy's money} \\]\n\\[ \\text{Total money} = 100 + 125 + 175 \\]\n\\[ \\text{Total money} = 400 \\]\n\nSo, all three girls have combined $400. #### 400",
+        "First, let's determine how long it takes the dog to eat the sausages. The cat takes 30 minutes, and the dog takes \\(\\frac{2}{3}\\) of that time. \n\n\\[\n\\text{Dog's time} = \\frac{2}{3} \\times 30 \\text{ minutes} = 20 \\text{ minutes}\n\\]\n\nNext, we calculate the total time both the cat and the dog take to eat the sausages together:\n\n\\[\n\\text{Total time} = \\text{Cat's time} + \\text{Dog's time} = 30 \\text{ minutes} + 20 \\text{ minutes} = 50 \\text{ minutes}\n\\]\n\nFinally, to find the average time, we divide the total time by 2:\n\n\\[\n\\text{Average time} = \\frac{\\text{Total time}}{2} = \\frac{50 \\text{ minutes}}{2} = 25 \\text{ minutes}\n\\]\n\n#### 25.",
+        "Let's denote the ages of the children as follows:\n- Akbar: 3 years\n- Alessandro: 4 years\n- Helene: \\( H \\) years\n- Wilfred: \\( W \\) years\n\nWe know the total age of the children is 20:\n\\[ 3 + 4 + H + W = 20 \\]\n\\[ 7 + H + W = 20 \\]\n\\[ H + W = 13 \\]\n\nWe also know that Helene is twice as old as the average age of the group:\n\\[ H = 2 \\times \\frac{3 + 4 + H + W}{4} \\]\n\\[ H = 2 \\times \\frac{7 + H + W}{4} \\]\n\\[ 4H = 2(7 + H + W) \\]\n\\[ 4H = 14 + 2H + 2W \\]\n\\[ 2H = 14 + 2W \\]\n\\[ H = 7 + W \\]\n\nNow we substitute \\( H = 7 + W \\) into the equation \\( H + W = 13 \\):\n\\[ (7 + W) + W = 13 \\]\n\\[ 7 + 2W = 13 \\]\n\\[ 2W = 6 \\]\n\\[ W = 3 \\]\n\nSo, the age of Wilfred is \\( \\boxed{3} \\)."
+      ],
+      "q4": [
+        "Let's break it down step by step:\n\n1. Carmen has $100.\n2. Samantha has $25 more than Carmen, so Samantha has $100 + $25 = $125.\n3. Daisy has $50 more than Samantha, so Daisy has $125 + $50 = $175.\n\nNow, let's add up all the amounts:\n\nCarmen's amount + Samantha's amount + Daisy's amount\n= $100 + $125 + $175\n= $400\n\n#### $400.",
+        "First, we need to find out how long the dog takes to eat the sausages. The dog eats sausages in \\( \\frac{2}{3} \\) the time the cat takes. Since the cat takes 30 minutes, the dog takes:\n\n\\[ \\text{Dog's time} = \\frac{2}{3} \\times 30 \\text{ minutes} = 20 \\text{ minutes} \\]\n\nNow, we add the times together to find the average time:\n\n\\[ \\text{Average time} = \\frac{\\text{Cat's time} + \\text{Dog's time}}{2} = \\frac{30 \\text{ minutes} + 20 \\text{ minutes}}{2} = \\frac{50 \\text{ minutes}}{2} = 25 \\text{ minutes} \\]\n\n#### 25.0",
+        "Let's start by calculating the average age of the group. The total age of the children is 20, and there are four children, so the average age is:\n\n\\[\n\\text{Average age} = \\frac{20}{4} = 5\n\\]\n\nHelene's age is twice the average age, so:\n\n\\[\n\\text{Helene's age} = 2 \\times 5 = 10\n\\]\n\nNow, we know the ages of Akbar (3 years), Alessandro (4 years), and Helene (10 years). To find Wilfred's age, we subtract the sum of the ages of Akbar, Alessandro, and Helene from the total age of the group:\n\n\\[\n\\text{Wilfred's age} = 20 - (3 + 4 + 10) = 20 - 17 = 3\n\\]\n\n#### 3."
+      ],
+      "base_q4": [
+        "Let's break it down step by step:\n\n1. Carmen has $100.\n2. Samantha has $25 more than Carmen, so Samantha has $100 + $25 = $125.\n3. Daisy has $50 more than Samantha, so Daisy has $125 + $50 = $175.\n\nNow, let's add up all the amounts:\n\nCarmen: $100\nSamantha: $125\nDaisy: $175\n\nTotal amount = $100 + $125 + $175 = $400\n\n#### 400.",
+        "First, we need to find out how long the dog takes to eat the sausages. The cat takes 30 minutes, so the dog takes \\( \\frac{2}{3} \\) of that time.\n\n\\[\n\\text{Dog's time} = \\frac{2}{3} \\times 30 \\text{ minutes} = 20 \\text{ minutes}\n\\]\n\nNext, we calculate the total time both the cat and the dog take to eat the sausages:\n\n\\[\n\\text{Total time} = \\text{Cat's time} + \\text{Dog's time} = 30 \\text{ minutes} + 20 \\text{ minutes} = 50 \\text{ minutes}\n\\]\n\nFinally, we find the average time by dividing the total time by 2 (since there are two animals):\n\n\\[\n\\text{Average time} = \\frac{50 \\text{ minutes}}{2} = 25 \\text{ minutes}\n\\]\n\n#### 25.",
+        "Let's denote the ages of the children as follows: Akbar = 3, Alessandro = 4, Helene = H, and Wilfred = W.\n\nGiven that the total age of the children is 20, we can write the equation for the total age as:\n\n\\[ 3 + 4 + H + W = 20 \\]\n\nSimplifying this equation:\n\n\\[ 7 + H + W = 20 \\]\n\n\\[ H + W = 20 - 7 \\]\n\n\\[ H + W = 13 \\]\n\nWe are also given that Helene's age is twice the average age of the group. The average age of the group is the total age divided by the number of children:\n\n\\[ \\text{Average age} = \\frac{20}{4} = 5 \\]\n\nSo, Helene's age is:\n\n\\[ H = 2 \\times 5 = 10 \\]\n\nNow, substituting H = 10 into the equation H + W = 13:\n\n\\[ 10 + W = 13 \\]\n\nSolving for W:\n\n\\[ W = 13 - 10 \\]\n\n\\[ W = 3 \\]\n\nTherefore, Wilfred's age is 3 years old."
+      ]
+    }
+  },
+  "peak_mlx_memory_gb": 11.654078472,
+  "verdict": {
+    "checks": {
+      "adapter_nonzero": true,
+      "merge_contains_adapter_delta": true,
+      "merge_touched_only_targets": true,
+      "merged_better_than_base_heldout": false,
+      "q4_closer_to_merged_than_base": true,
+      "q4_better_than_quantized_base_heldout": false,
+      "q4_keeps_most_of_gain": false,
+      "quant_perturbation_smaller_than_training_shift": false
+    },
+    "merged": "NOT TRAINED",
+    "q4": "DOES NOT CARRY TRAINING",
+    "min_nll_gain_nats": 0.02
+  },
+  "verdict_v1": {
+    "checks": {
+      "adapter_nonzero": true,
+      "merge_contains_adapter_delta": true,
+      "merge_touched_only_targets": true,
+      "merged_better_than_base_heldout": true,
+      "q4_closer_to_merged_than_base": true,
+      "q4_better_than_quantized_base_heldout": false,
+      "q4_keeps_most_of_gain": false,
+      "quant_perturbation_smaller_than_training_shift": false
+    },
+    "merged": "TRAINED",
+    "q4": "DOES NOT CARRY TRAINING"
+  }
+}

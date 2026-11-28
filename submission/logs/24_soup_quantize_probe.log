@@ -1,0 +1,8 @@
+[2026-11-12T09:52:19] $ ../.venv312/bin/soup quantize ./tiny_merged --to gguf --bits 4 --output ./tiny_quantized; echo exit=$?; ls -d tiny_quantized 2>&1
+[2026-11-12T09:52:21] Run:
+[2026-11-12T09:52:21]   soup export --model ./tiny_merged --format gguf --quant q4_K_M --output
+[2026-11-12T09:52:21] ./tiny_quantized
+[2026-11-12T09:52:21] Tip: `soup export --help` lists every advanced quantization flag.
+[2026-11-12T09:52:21] exit=0
+[2026-11-12T09:52:21] ls: tiny_quantized: No such file or directory
+[2026-11-12T09:52:21] exit_code=1

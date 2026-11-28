@@ -1,0 +1,46 @@
+[2026-11-26T19:20:59] $ ../.venv312/bin/python src/verify_mlx.py --base Qwen/Qwen2.5-1.5B-Instruct --base-q4 ./base_q4 --adapter ./output --merged ./merged --q4 ./merged-q4 --eval data/eval.jsonl --out results/verify_main.json --n-nll 200 --n-gen 50
+[2026-11-26T19:21:01] 
+[2026-11-26T19:21:01] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-11-26T19:21:01] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3349.32it/s]
+[2026-11-26T19:21:01] [2026-11-27T00:21:01] weight check: streaming base / adapter / merged tensors
+[2026-11-26T19:21:05] [2026-11-27T00:21:05] weights: {"lora_r": 16, "lora_alpha": 32, "target_modules": ["up_proj", "gate_proj", "down_proj", "o_proj", "q_proj", "k_proj", "v_proj"], "adapter_modules": 196, "adapter_modules_all_zero": 0, "merged_target_tensors_found": 196, "nontarget_tensors_changed": [], "nontarget_tensors_changed_count": 0, "tensors_missing_in_base": [], "elements_changed_by_dtype_cast": 251985, "merged_dtype": "torch.float16", "base_dtype": "torch.bfloat16", "median_rel_delta": 0.005977460648864508, "min_rel_delta": 0.002690784865990281, "max_rel_delta": 0.009270151145756245, "median_expected_rel_delta": 0.005974569590762258, "min_expected_rel_delta": 0.0026849512942135334, "max_expected_rel_delta": 0.009268348105251789, "median_retention": 1.000405728816986, "min_retention": 1.0001630783081055, "max_retention": 1.0021727085113525, "median_cos_actual_expected": 0.9996953308582306, "min_cos_actual_expected": 0.9981785416603088, "max_cos_actual_expected": 1.0009629726409912, "median_frac_update_lost": 0.0378643274307251, "min_frac_update_lost": 0.0243810024112463, "max_frac_update_lost": 0.09141054004430771}
+[2026-11-26T19:21:05] [2026-11-27T00:21:05] quant check: dequantizing saved MLX 4-bit weights vs merged and base
+[2026-11-26T19:21:14] [2026-11-27T00:21:14] quant: {"quantizer": "mlx affine int4, group 64", "linear4bit_tensors": 196, "unquantized_2d_weights": [], "quantized_but_untouched_by_lora": ["model.embed_tokens.weight"], "closer_to_merged_than_base": 196, "median_quant_noise_rel": 0.09427227452397346, "min_quant_noise_rel": 0.09138085693120956, "median_signal_rel": 0.005977594293653965, "min_signal_rel": 0.002691323170438409, "median_signal_survival_cos": 0.14681030064821243, "min_signal_survival_cos": 0.0966278463602066, "median_signal_survival_norm_ratio": 6.7898852825164795, "min_signal_survival_norm_ratio": 5.480597019195557, "median_frac_codes_changed_vs_quantized_base": 0.13511352986097336, "min_frac_codes_changed_vs_quantized_base": 0.06308768689632416, "median_signal_to_quant_noise": 0.06318809017244181}
+[2026-11-26T19:21:15] The tokenizer you are loading from 'merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:15] The tokenizer you are loading from 'merged-q4' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:15] Traceback (most recent call last):
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/work/src/verify_mlx.py", line 217, in <module>
+[2026-11-26T19:21:15]     sys.exit(main())
+[2026-11-26T19:21:15]              ^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/work/src/verify_mlx.py", line 204, in main
+[2026-11-26T19:21:15]     models[name], loaded_tok = load(path)
+[2026-11-26T19:21:15]                                ^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/utils.py", line 699, in load
+[2026-11-26T19:21:15]     tokenizer = load_tokenizer(
+[2026-11-26T19:21:15]                 ^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/utils.py", line 630, in load_tokenizer
+[2026-11-26T19:21:15]     return _load_tokenizer(
+[2026-11-26T19:21:15]            ^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/tokenizer_utils.py", line 719, in load
+[2026-11-26T19:21:15]     tokenizer = AutoTokenizer.from_pretrained(
+[2026-11-26T19:21:15]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 1156, in from_pretrained
+[2026-11-26T19:21:15]     return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+[2026-11-26T19:21:15]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2113, in from_pretrained
+[2026-11-26T19:21:15]     return cls._from_pretrained(
+[2026-11-26T19:21:15]            ^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2359, in _from_pretrained
+[2026-11-26T19:21:15]     tokenizer = cls(*init_inputs, **init_kwargs)
+[2026-11-26T19:21:15]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/models/qwen2/tokenization_qwen2_fast.py", line 120, in __init__
+[2026-11-26T19:21:15]     super().__init__(
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_fast.py", line 178, in __init__
+[2026-11-26T19:21:15]     super().__init__(**kwargs)
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1472, in __init__
+[2026-11-26T19:21:15]     self._set_model_specific_special_tokens(special_tokens=self.extra_special_tokens)
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1210, in _set_model_specific_special_tokens
+[2026-11-26T19:21:15]     self.SPECIAL_TOKENS_ATTRIBUTES = self.SPECIAL_TOKENS_ATTRIBUTES + list(special_tokens.keys())
+[2026-11-26T19:21:15]                                                                            ^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15] AttributeError: 'list' object has no attribute 'keys'
+[2026-11-26T19:21:16] exit_code=1

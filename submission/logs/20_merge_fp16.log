@@ -1,0 +1,22 @@
+[2026-11-26T19:20:35] $ ../.venv312/bin/soup merge --adapter ./output --output ./merged --dtype float16
+[2026-11-26T19:20:35] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-26T19:20:35] │ Adapter: output                                                              │
+[2026-11-26T19:20:35] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-26T19:20:35] │ Output:  merged                                                              │
+[2026-11-26T19:20:35] │ Dtype:   float16                                                             │
+[2026-11-26T19:20:35] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:37] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-26T19:20:41] Loading LoRA adapter: output...
+[2026-11-26T19:20:41] Merging weights...
+[2026-11-26T19:20:41] Saving merged model to merged...
+[2026-11-26T19:20:42] Saving tokenizer...
+[2026-11-26T19:20:42] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-26T19:20:42] │ Output: merged                                                               │
+[2026-11-26T19:20:42] │ Size:   2.9 GB                                                               │
+[2026-11-26T19:20:42] │                                                                              │
+[2026-11-26T19:20:42] │ Next steps:                                                                  │
+[2026-11-26T19:20:42] │   soup chat --model merged                                                   │
+[2026-11-26T19:20:42] │   soup push --model merged --repo user/model                                 │
+[2026-11-26T19:20:42] │   soup export --model merged --format gguf                                   │
+[2026-11-26T19:20:42] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:42] exit_code=0

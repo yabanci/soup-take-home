@@ -1,0 +1,6 @@
+[2026-11-26T19:21:23] $ ../.venv312/bin/python -m mlx_lm convert --hf-path ./merged_ctrl_zero --mlx-path ./merged_ctrl_zero-q4 -q --q-bits 4 --q-group-size 64
+[2026-11-26T19:21:24] The tokenizer you are loading from 'merged_ctrl_zero' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:24] [INFO] Loading
+[2026-11-26T19:21:24] [INFO] Quantizing
+[2026-11-26T19:21:24] [INFO] Quantized model with 4.501 bits per weight.
+[2026-11-26T19:21:25] exit_code=0

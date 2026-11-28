@@ -1,0 +1,74 @@
+[2026-11-27T08:28:23] The tokenizer you are loading from 'merged_distill' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T08:28:23] [INFO] Loading
+[2026-11-27T08:28:23] [INFO] Quantizing
+[2026-11-27T08:28:23] [INFO] Quantized model with 8.501 bits per weight.
+[2026-11-27T08:28:25] The tokenizer you are loading from 'merged_distill' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T08:28:25] [INFO] Loading
+[2026-11-27T08:28:25] [INFO] Quantizing
+[2026-11-27T08:28:25] [INFO] Quantized model with 5.001 bits per weight.
+[2026-11-27T08:28:27] 
+[2026-11-27T08:28:27] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-11-27T08:28:27] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3630.53it/s]
+[2026-11-27T08:29:38] base: {"path": "Qwen/Qwen2.5-1.5B-Instruct", "format_rate": 0.63, "acc_strict": 0.475, "acc_lastnum": 0.72, "mean_len": 198.59, "seconds": 69.64666390419006, "peak_memory_gb": 4.064003314}
+[2026-11-27T08:30:21] base_q4g64: {"path": "./base_q4", "format_rate": 0.7, "acc_strict": 0.465, "acc_lastnum": 0.665, "mean_len": 194.05, "seconds": 43.316978931427, "peak_memory_gb": 1.89512342}
+[2026-11-27T08:30:21] The tokenizer you are loading from 'merged_distill' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T08:31:30] v2_fp16: {"path": "./merged_distill", "format_rate": 0.99, "acc_strict": 0.765, "acc_lastnum": 0.765, "mean_len": 198.55, "seconds": 68.78758406639099, "peak_memory_gb": 4.064003314}
+[2026-11-27T08:31:31] The tokenizer you are loading from 'merged_distill-q8' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T08:32:26] v2_q8: {"path": "./merged_distill-q8", "format_rate": 0.99, "acc_strict": 0.745, "acc_lastnum": 0.745, "mean_len": 196.535, "seconds": 55.81404781341553, "peak_memory_gb": 2.655505346}
+[2026-11-27T08:32:27] The tokenizer you are loading from 'merged_distill-q4g32' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T08:33:14] v2_q4g32: {"path": "./merged_distill-q4g32", "format_rate": 0.98, "acc_strict": 0.665, "acc_lastnum": 0.665, "mean_len": 201.825, "seconds": 47.15150690078735, "peak_memory_gb": 1.987549549}
+[2026-11-27T08:33:14] The tokenizer you are loading from 'merged_distill-q4' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T08:33:57] v2_q4g64: {"path": "./merged_distill-q4", "format_rate": 0.97, "acc_strict": 0.645, "acc_lastnum": 0.66, "mean_len": 184.875, "seconds": 42.74553394317627, "peak_memory_gb": 1.895123284}
+[2026-11-27T08:33:57] {
+[2026-11-27T08:33:57]  "base_q4g64_vs_base_lastnum": {
+[2026-11-27T08:33:57]   "only_first": 11,
+[2026-11-27T08:33:57]   "only_second": 22,
+[2026-11-27T08:33:57]   "p": 0.08014331245794892
+[2026-11-27T08:33:57]  },
+[2026-11-27T08:33:57]  "base_q4g64_vs_base_strict": {
+[2026-11-27T08:33:57]   "only_first": 29,
+[2026-11-27T08:33:57]   "only_second": 31,
+[2026-11-27T08:33:57]   "p": 0.8974218269914305
+[2026-11-27T08:33:57]  },
+[2026-11-27T08:33:57]  "v2_fp16_vs_base_lastnum": {
+[2026-11-27T08:33:57]   "only_first": 21,
+[2026-11-27T08:33:57]   "only_second": 12,
+[2026-11-27T08:33:57]   "p": 0.16275565745308995
+[2026-11-27T08:33:57]  },
+[2026-11-27T08:33:57]  "v2_fp16_vs_base_strict": {
+[2026-11-27T08:33:57]   "only_first": 66,
+[2026-11-27T08:33:57]   "only_second": 8,
+[2026-11-27T08:33:57]   "p": 1.8077410513282367e-12
+[2026-11-27T08:33:57]  },
+[2026-11-27T08:33:57]  "v2_q8_vs_base_lastnum": {
+[2026-11-27T08:33:57]   "only_first": 20,
+[2026-11-27T08:33:57]   "only_second": 15,
+[2026-11-27T08:33:57]   "p": 0.49955983320251107
+[2026-11-27T08:33:57]  },
+[2026-11-27T08:33:57]  "v2_q8_vs_base_strict": {
+[2026-11-27T08:33:57]   "only_first": 63,
+[2026-11-27T08:33:57]   "only_second": 9,
+[2026-11-27T08:33:57]   "p": 4.181227909275131e-11
+[2026-11-27T08:33:57]  },
+[2026-11-27T08:33:57]  "v2_q4g32_vs_base_lastnum": {
+[2026-11-27T08:33:57]   "only_first": 14,
+[2026-11-27T08:33:57]   "only_second": 25,
+[2026-11-27T08:33:57]   "p": 0.10812902140605729
+[2026-11-27T08:33:57]  },
+[2026-11-27T08:33:57]  "v2_q4g32_vs_base_strict": {
+[2026-11-27T08:33:57]   "only_first": 54,
+[2026-11-27T08:33:57]   "only_second": 16,
+[2026-11-27T08:33:57]   "p": 5.85395552938811e-06
+[2026-11-27T08:33:57]  },
+[2026-11-27T08:33:57]  "v2_q4g64_vs_base_lastnum": {
+[2026-11-27T08:33:57]   "only_first": 13,
+[2026-11-27T08:33:57]   "only_second": 25,
+[2026-11-27T08:33:57]   "p": 0.07295138851623051
+[2026-11-27T08:33:57]  },
+[2026-11-27T08:33:57]  "v2_q4g64_vs_base_strict": {
+[2026-11-27T08:33:57]   "only_first": 52,
+[2026-11-27T08:33:57]   "only_second": 18,
+[2026-11-27T08:33:57]   "p": 5.849547318695842e-05
+[2026-11-27T08:33:57]  }
+[2026-11-27T08:33:57] }
+QUANT_SWEEP_DONE

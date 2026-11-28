@@ -1,0 +1,2 @@
+[2026-11-26T20:04:48] $ ../.venv312/bin/python src/verify_nf4_behaviour.py --base Qwen/Qwen2.5-1.5B-Instruct --nf4 ./merged-4bit-soup --eval data/eval.jsonl --n 0 --n-gen 50 --out results/verify_nf4_generation.json
+[2026-11-26T20:04:54] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.

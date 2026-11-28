@@ -1,0 +1,22 @@
+[2026-11-26T19:21:17] $ ../.venv312/bin/soup merge --adapter ./ctrl_zero --output ./merged_ctrl_zero --dtype float16
+[2026-11-26T19:21:18] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-26T19:21:18] │ Adapter: ctrl_zero                                                           │
+[2026-11-26T19:21:18] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-26T19:21:18] │ Output:  merged_ctrl_zero                                                    │
+[2026-11-26T19:21:18] │ Dtype:   float16                                                             │
+[2026-11-26T19:21:18] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:21:19] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-26T19:21:21] Loading LoRA adapter: ctrl_zero...
+[2026-11-26T19:21:21] Merging weights...
+[2026-11-26T19:21:22] Saving merged model to merged_ctrl_zero...
+[2026-11-26T19:21:22] Saving tokenizer...
+[2026-11-26T19:21:22] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-26T19:21:22] │ Output: merged_ctrl_zero                                                     │
+[2026-11-26T19:21:22] │ Size:   2.9 GB                                                               │
+[2026-11-26T19:21:22] │                                                                              │
+[2026-11-26T19:21:22] │ Next steps:                                                                  │
+[2026-11-26T19:21:22] │   soup chat --model merged_ctrl_zero                                         │
+[2026-11-26T19:21:22] │   soup push --model merged_ctrl_zero --repo user/model                       │
+[2026-11-26T19:21:22] │   soup export --model merged_ctrl_zero --format gguf                         │
+[2026-11-26T19:21:22] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:21:22] exit_code=0

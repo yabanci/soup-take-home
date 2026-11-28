@@ -1,0 +1,80 @@
+[2026-11-27T13:25:26] $ ~/Projects/learn/soup-ai-engineer-task/.venv312/bin/python ~/Projects/learn/soup-ai-engineer-task/work/src/quant_sweep_eval.py --reference base --eval data_full/eval.jsonl --n 1319 --out results/full_test_eval_v3.json --models base=Qwen/Qwen2.5-1.5B-Instruct v2_fp16=./merged_distill v3_fp16=./merged_rft v3_q8=./merged_rft-q8 v3_q4g64=./merged_rft-q4 v3_dwq_q4g32=./v3-dwq-q4g32 v3_dwq_q4g64=./v3-dwq-q4g64
+[2026-11-27T13:25:28] 
+[2026-11-27T13:25:28] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-11-27T13:25:28] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3336.38it/s]
+[2026-11-27T13:33:18] base: {"path": "Qwen/Qwen2.5-1.5B-Instruct", "format_rate": 0.6360879454131918, "acc_strict": 0.467778620166793, "acc_lastnum": 0.7149355572403336, "mean_len": 202.62774829416225, "seconds": 468.3041079044342, "peak_memory_gb": 4.064231804}
+[2026-11-27T13:33:18] The tokenizer you are loading from 'merged_distill' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T13:40:57] v2_fp16: {"path": "./merged_distill", "format_rate": 0.976497346474602, "acc_strict": 0.7399545109931767, "acc_lastnum": 0.7414708112206216, "mean_len": 199.33282789992418, "seconds": 458.90875792503357, "peak_memory_gb": 4.064230134}
+[2026-11-27T13:40:58] The tokenizer you are loading from 'merged_rft' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T13:48:52] v3_fp16: {"path": "./merged_rft", "format_rate": 0.9719484457922669, "acc_strict": 0.7164518574677786, "acc_lastnum": 0.7172100075815011, "mean_len": 204.60576194086428, "seconds": 473.5428478717804, "peak_memory_gb": 4.064230407}
+[2026-11-27T13:48:52] The tokenizer you are loading from 'merged_rft-q8' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T13:55:02] v3_q8: {"path": "./merged_rft-q8", "format_rate": 0.9742228961334344, "acc_strict": 0.7240333586050038, "acc_lastnum": 0.7232752084912812, "mean_len": 204.36315390447308, "seconds": 369.6300473213196, "peak_memory_gb": 2.655896882}
+[2026-11-27T13:55:02] The tokenizer you are loading from 'merged_rft-q4' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T13:59:37] v3_q4g64: {"path": "./merged_rft-q4", "format_rate": 0.976497346474602, "acc_strict": 0.6588324488248674, "acc_lastnum": 0.6611068991660348, "mean_len": 185.6800606520091, "seconds": 274.2380430698395, "peak_memory_gb": 1.95418224}
+[2026-11-27T13:59:37] The tokenizer you are loading from 'v3-dwq-q4g32' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T14:04:35] v3_dwq_q4g32: {"path": "./v3-dwq-q4g32", "format_rate": 0.9696739954510993, "acc_strict": 0.7005307050796058, "acc_lastnum": 0.7050796057619408, "mean_len": 202.0947687642153, "seconds": 298.19797134399414, "peak_memory_gb": 1.988036782}
+[2026-11-27T14:04:35] The tokenizer you are loading from 'v3-dwq-q4g64' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T14:11:25] v3_dwq_q4g64: {"path": "./v3-dwq-q4g64", "format_rate": 0.0, "acc_strict": 0.0, "acc_lastnum": 0.0, "mean_len": 400.0, "seconds": 409.0061740875244, "peak_memory_gb": 2.37262503}
+[2026-11-27T14:11:25] {
+[2026-11-27T14:11:25]  "v2_fp16_vs_base_lastnum": {
+[2026-11-27T14:11:25]   "only_first": 124,
+[2026-11-27T14:11:25]   "only_second": 89,
+[2026-11-27T14:11:25]   "p": 0.019610870847639517
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v2_fp16_vs_base_strict": {
+[2026-11-27T14:11:25]   "only_first": 413,
+[2026-11-27T14:11:25]   "only_second": 54,
+[2026-11-27T14:11:25]   "p": 1.4982440523029152e-69
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_fp16_vs_base_lastnum": {
+[2026-11-27T14:11:25]   "only_first": 100,
+[2026-11-27T14:11:25]   "only_second": 97,
+[2026-11-27T14:11:25]   "p": 0.8867367256095349
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_fp16_vs_base_strict": {
+[2026-11-27T14:11:25]   "only_first": 391,
+[2026-11-27T14:11:25]   "only_second": 63,
+[2026-11-27T14:11:25]   "p": 7.016083398682287e-59
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_q8_vs_base_lastnum": {
+[2026-11-27T14:11:25]   "only_first": 99,
+[2026-11-27T14:11:25]   "only_second": 88,
+[2026-11-27T14:11:25]   "p": 0.4647069046029031
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_q8_vs_base_strict": {
+[2026-11-27T14:11:25]   "only_first": 391,
+[2026-11-27T14:11:25]   "only_second": 53,
+[2026-11-27T14:11:25]   "p": 9.606391894567895e-65
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_q4g64_vs_base_lastnum": {
+[2026-11-27T14:11:25]   "only_first": 115,
+[2026-11-27T14:11:25]   "only_second": 186,
+[2026-11-27T14:11:25]   "p": 5.0750701766210274e-05
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_q4g64_vs_base_strict": {
+[2026-11-27T14:11:25]   "only_first": 368,
+[2026-11-27T14:11:25]   "only_second": 116,
+[2026-11-27T14:11:25]   "p": 1.4101986109730554e-31
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_dwq_q4g32_vs_base_lastnum": {
+[2026-11-27T14:11:25]   "only_first": 119,
+[2026-11-27T14:11:25]   "only_second": 132,
+[2026-11-27T14:11:25]   "p": 0.4488553936096019
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_dwq_q4g32_vs_base_strict": {
+[2026-11-27T14:11:25]   "only_first": 393,
+[2026-11-27T14:11:25]   "only_second": 86,
+[2026-11-27T14:11:25]   "p": 6.425420637655829e-48
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_dwq_q4g64_vs_base_lastnum": {
+[2026-11-27T14:11:25]   "only_first": 0,
+[2026-11-27T14:11:25]   "only_second": 943,
+[2026-11-27T14:11:25]   "p": 2.689949238098904e-284
+[2026-11-27T14:11:25]  },
+[2026-11-27T14:11:25]  "v3_dwq_q4g64_vs_base_strict": {
+[2026-11-27T14:11:25]   "only_first": 0,
+[2026-11-27T14:11:25]   "only_second": 617,
+[2026-11-27T14:11:25]   "p": 3.6772458879133364e-186
+[2026-11-27T14:11:25]  }
+[2026-11-27T14:11:25] }
+[2026-11-27T14:11:25] exit_code=0

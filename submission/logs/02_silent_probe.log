@@ -1,0 +1,44 @@
+[2026-11-26T19:20:55] $ ../.venv312/bin/python src/silent_probe.py --model Qwen/Qwen2.5-1.5B-Instruct --batch-size 4 --max-length 512 --out results/silent_probe.json
+[2026-11-26T19:20:59] `torch_dtype` is deprecated! Use `dtype` instead!
+[2026-11-26T19:20:59] {
+[2026-11-26T19:20:59]   "mixed_precision": {
+[2026-11-26T19:20:59]     "cuda": false
+[2026-11-26T19:20:59]   },
+[2026-11-26T19:20:59]   "speed": {
+[2026-11-26T19:20:59]     "cuda": false
+[2026-11-26T19:20:59]   },
+[2026-11-26T19:20:59]   "tokenizer": {
+[2026-11-26T19:20:59]     "eos": [
+[2026-11-26T19:20:59]       "<|im_end|>",
+[2026-11-26T19:20:59]       151645
+[2026-11-26T19:20:59]     ],
+[2026-11-26T19:20:59]     "pad": [
+[2026-11-26T19:20:59]       "<|endoftext|>",
+[2026-11-26T19:20:59]       151643
+[2026-11-26T19:20:59]     ],
+[2026-11-26T19:20:59]     "bos": [
+[2026-11-26T19:20:59]       null,
+[2026-11-26T19:20:59]       null
+[2026-11-26T19:20:59]     ],
+[2026-11-26T19:20:59]     "pad_equals_eos": false,
+[2026-11-26T19:20:59]     "template_injects_default_system_prompt": true,
+[2026-11-26T19:20:59]     "rendered_no_system": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n"
+[2026-11-26T19:20:59]   },
+[2026-11-26T19:20:59]   "soup_preflight_estimate": {
+[2026-11-26T19:20:59]     "weights_gb": 3.0,
+[2026-11-26T19:20:59]     "optimizer_gb": 0.12,
+[2026-11-26T19:20:59]     "gradients_gb": 0.06,
+[2026-11-26T19:20:59]     "activations_gb": 0.317,
+[2026-11-26T19:20:59]     "overhead_gb": 0.65,
+[2026-11-26T19:20:59]     "total_gb": 4.147
+[2026-11-26T19:20:59]   },
+[2026-11-26T19:20:59]   "soup_style_load": {
+[2026-11-26T19:20:59]     "dtype_when_loaded_like_soup_sft": "torch.float32",
+[2026-11-26T19:20:59]     "device": "mps:0",
+[2026-11-26T19:20:59]     "cuda_allocated_gb": null,
+[2026-11-26T19:20:59]     "param_count": 1543714304,
+[2026-11-26T19:20:59]     "tie_word_embeddings": true,
+[2026-11-26T19:20:59]     "config_torch_dtype": "torch.float32"
+[2026-11-26T19:20:59]   }
+[2026-11-26T19:20:59] }
+[2026-11-26T19:20:59] exit_code=0

@@ -1,0 +1,1585 @@
+{
+ "summary": {
+  "quantized_tensors": 196,
+  "tensors_changed_by_training": 196,
+  "cos_surviving_vs_delta_mean": 0.14942781726012425,
+  "cos_surviving_vs_delta_min": 0.10396461188793182,
+  "surviving_norm_ratio_median": 6.440254211425781,
+  "fraction_closer_to_merged": 1.0,
+  "fraction_bit_identical_to_requantized_merged": 1.0
+ },
+ "unquantized_tensors": {
+  "count": 142,
+  "differs_from_merged": []
+ },
+ "per_tensor": [
+  {
+   "tensor": "model.layers.0.mlp.down_proj.weight",
+   "delta_norm": 0.29076704382896423,
+   "cos_surviving_vs_delta": 0.10788492113351822,
+   "surviving_norm_ratio": 9.208746910095215,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.0.mlp.gate_proj.weight",
+   "delta_norm": 0.6513091921806335,
+   "cos_surviving_vs_delta": 0.15129044651985168,
+   "surviving_norm_ratio": 6.609559535980225,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.0.mlp.up_proj.weight",
+   "delta_norm": 0.6526377201080322,
+   "cos_surviving_vs_delta": 0.16523703932762146,
+   "surviving_norm_ratio": 6.05916690826416,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.0.self_attn.k_proj.weight",
+   "delta_norm": 0.11913972347974777,
+   "cos_surviving_vs_delta": 0.11741197854280472,
+   "surviving_norm_ratio": 8.411532402038574,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.0.self_attn.o_proj.weight",
+   "delta_norm": 0.2753455340862274,
+   "cos_surviving_vs_delta": 0.18118232488632202,
+   "surviving_norm_ratio": 5.521029472351074,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.0.self_attn.q_proj.weight",
+   "delta_norm": 0.26312780380249023,
+   "cos_surviving_vs_delta": 0.12361107766628265,
+   "surviving_norm_ratio": 7.957296848297119,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.0.self_attn.v_proj.weight",
+   "delta_norm": 0.10888836532831192,
+   "cos_surviving_vs_delta": 0.19155484437942505,
+   "surviving_norm_ratio": 5.259193420410156,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.1.mlp.down_proj.weight",
+   "delta_norm": 0.3104020357131958,
+   "cos_surviving_vs_delta": 0.1122111827135086,
+   "surviving_norm_ratio": 8.869013786315918,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.1.mlp.gate_proj.weight",
+   "delta_norm": 0.6383833885192871,
+   "cos_surviving_vs_delta": 0.1479528546333313,
+   "surviving_norm_ratio": 6.728389263153076,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.1.mlp.up_proj.weight",
+   "delta_norm": 0.6376259326934814,
+   "cos_surviving_vs_delta": 0.15544122457504272,
+   "surviving_norm_ratio": 6.385528564453125,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.1.self_attn.k_proj.weight",
+   "delta_norm": 0.10370059311389923,
+   "cos_surviving_vs_delta": 0.1231788843870163,
+   "surviving_norm_ratio": 8.003024101257324,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.1.self_attn.o_proj.weight",
+   "delta_norm": 0.27281618118286133,
+   "cos_surviving_vs_delta": 0.17533451318740845,
+   "surviving_norm_ratio": 5.641986846923828,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.1.self_attn.q_proj.weight",
+   "delta_norm": 0.2705004811286926,
+   "cos_surviving_vs_delta": 0.14717745780944824,
+   "surviving_norm_ratio": 6.806848049163818,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.1.self_attn.v_proj.weight",
+   "delta_norm": 0.113121397793293,
+   "cos_surviving_vs_delta": 0.19022631645202637,
+   "surviving_norm_ratio": 5.293498516082764,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.10.mlp.down_proj.weight",
+   "delta_norm": 0.28147584199905396,
+   "cos_surviving_vs_delta": 0.1056012362241745,
+   "surviving_norm_ratio": 9.393997192382812,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.10.mlp.gate_proj.weight",
+   "delta_norm": 0.6176254153251648,
+   "cos_surviving_vs_delta": 0.152144193649292,
+   "surviving_norm_ratio": 6.568978309631348,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.10.mlp.up_proj.weight",
+   "delta_norm": 0.627224862575531,
+   "cos_surviving_vs_delta": 0.15407446026802063,
+   "surviving_norm_ratio": 6.43364143371582,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.10.self_attn.k_proj.weight",
+   "delta_norm": 0.10085991024971008,
+   "cos_surviving_vs_delta": 0.14875710010528564,
+   "surviving_norm_ratio": 6.764049530029297,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.10.self_attn.o_proj.weight",
+   "delta_norm": 0.26858341693878174,
+   "cos_surviving_vs_delta": 0.1640961617231369,
+   "surviving_norm_ratio": 6.113542079925537,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.10.self_attn.q_proj.weight",
+   "delta_norm": 0.2550593614578247,
+   "cos_surviving_vs_delta": 0.15280652046203613,
+   "surviving_norm_ratio": 6.5226054191589355,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.10.self_attn.v_proj.weight",
+   "delta_norm": 0.10652311146259308,
+   "cos_surviving_vs_delta": 0.15534180402755737,
+   "surviving_norm_ratio": 6.418393611907959,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.11.mlp.down_proj.weight",
+   "delta_norm": 0.3041403591632843,
+   "cos_surviving_vs_delta": 0.11234734207391739,
+   "surviving_norm_ratio": 8.858574867248535,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.11.mlp.gate_proj.weight",
+   "delta_norm": 0.6316743493080139,
+   "cos_surviving_vs_delta": 0.15258142352104187,
+   "surviving_norm_ratio": 6.551974773406982,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.11.mlp.up_proj.weight",
+   "delta_norm": 0.6354842782020569,
+   "cos_surviving_vs_delta": 0.15663368999958038,
+   "surviving_norm_ratio": 6.354842662811279,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.11.self_attn.k_proj.weight",
+   "delta_norm": 0.1038593053817749,
+   "cos_surviving_vs_delta": 0.14914630353450775,
+   "surviving_norm_ratio": 6.696211338043213,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.11.self_attn.o_proj.weight",
+   "delta_norm": 0.2728121280670166,
+   "cos_surviving_vs_delta": 0.16888368129730225,
+   "surviving_norm_ratio": 5.858466625213623,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.11.self_attn.q_proj.weight",
+   "delta_norm": 0.24578788876533508,
+   "cos_surviving_vs_delta": 0.15160825848579407,
+   "surviving_norm_ratio": 6.581066131591797,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.11.self_attn.v_proj.weight",
+   "delta_norm": 0.10826265066862106,
+   "cos_surviving_vs_delta": 0.15775616466999054,
+   "surviving_norm_ratio": 6.1438517570495605,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.12.mlp.down_proj.weight",
+   "delta_norm": 0.28676947951316833,
+   "cos_surviving_vs_delta": 0.10764337331056595,
+   "surviving_norm_ratio": 9.195463180541992,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.12.mlp.gate_proj.weight",
+   "delta_norm": 0.6313768625259399,
+   "cos_surviving_vs_delta": 0.15355172753334045,
+   "surviving_norm_ratio": 6.512511253356934,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.12.mlp.up_proj.weight",
+   "delta_norm": 0.623851478099823,
+   "cos_surviving_vs_delta": 0.1547187864780426,
+   "surviving_norm_ratio": 6.428739547729492,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.12.self_attn.k_proj.weight",
+   "delta_norm": 0.10659252852201462,
+   "cos_surviving_vs_delta": 0.14903953671455383,
+   "surviving_norm_ratio": 6.453249454498291,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.12.self_attn.o_proj.weight",
+   "delta_norm": 0.2640516459941864,
+   "cos_surviving_vs_delta": 0.1688087284564972,
+   "surviving_norm_ratio": 5.913427829742432,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.12.self_attn.q_proj.weight",
+   "delta_norm": 0.2507801353931427,
+   "cos_surviving_vs_delta": 0.15394428372383118,
+   "surviving_norm_ratio": 6.482691287994385,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.12.self_attn.v_proj.weight",
+   "delta_norm": 0.11316414177417755,
+   "cos_surviving_vs_delta": 0.17506350576877594,
+   "surviving_norm_ratio": 5.797723293304443,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.13.mlp.down_proj.weight",
+   "delta_norm": 0.2819756865501404,
+   "cos_surviving_vs_delta": 0.10699936747550964,
+   "surviving_norm_ratio": 9.21914005279541,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.13.mlp.gate_proj.weight",
+   "delta_norm": 0.6291609406471252,
+   "cos_surviving_vs_delta": 0.1547485589981079,
+   "surviving_norm_ratio": 6.4292893409729,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.13.mlp.up_proj.weight",
+   "delta_norm": 0.6416718363761902,
+   "cos_surviving_vs_delta": 0.15795616805553436,
+   "surviving_norm_ratio": 6.30947208404541,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.13.self_attn.k_proj.weight",
+   "delta_norm": 0.10168161243200302,
+   "cos_surviving_vs_delta": 0.1387712061405182,
+   "surviving_norm_ratio": 7.116863250732422,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.13.self_attn.o_proj.weight",
+   "delta_norm": 0.26269933581352234,
+   "cos_surviving_vs_delta": 0.16660910844802856,
+   "surviving_norm_ratio": 5.956892490386963,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.13.self_attn.q_proj.weight",
+   "delta_norm": 0.2540343105792999,
+   "cos_surviving_vs_delta": 0.1499878466129303,
+   "surviving_norm_ratio": 6.622532367706299,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.13.self_attn.v_proj.weight",
+   "delta_norm": 0.10877237468957901,
+   "cos_surviving_vs_delta": 0.16262497007846832,
+   "surviving_norm_ratio": 6.177023410797119,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.14.mlp.down_proj.weight",
+   "delta_norm": 0.27873334288597107,
+   "cos_surviving_vs_delta": 0.10583643615245819,
+   "surviving_norm_ratio": 9.324588775634766,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.14.mlp.gate_proj.weight",
+   "delta_norm": 0.6207749843597412,
+   "cos_surviving_vs_delta": 0.15706601738929749,
+   "surviving_norm_ratio": 6.343848705291748,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.14.mlp.up_proj.weight",
+   "delta_norm": 0.6175205707550049,
+   "cos_surviving_vs_delta": 0.15613244473934174,
+   "surviving_norm_ratio": 6.414525508880615,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.14.self_attn.k_proj.weight",
+   "delta_norm": 0.09783545136451721,
+   "cos_surviving_vs_delta": 0.15170162916183472,
+   "surviving_norm_ratio": 6.431934833526611,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.14.self_attn.o_proj.weight",
+   "delta_norm": 0.27181369066238403,
+   "cos_surviving_vs_delta": 0.1728045493364334,
+   "surviving_norm_ratio": 5.772361755371094,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.14.self_attn.q_proj.weight",
+   "delta_norm": 0.25710052251815796,
+   "cos_surviving_vs_delta": 0.1599116325378418,
+   "surviving_norm_ratio": 6.246527671813965,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.14.self_attn.v_proj.weight",
+   "delta_norm": 0.10605668276548386,
+   "cos_surviving_vs_delta": 0.16600395739078522,
+   "surviving_norm_ratio": 5.947879791259766,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.15.mlp.down_proj.weight",
+   "delta_norm": 0.29574307799339294,
+   "cos_surviving_vs_delta": 0.11081080138683319,
+   "surviving_norm_ratio": 8.954545974731445,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.15.mlp.gate_proj.weight",
+   "delta_norm": 0.6305689811706543,
+   "cos_surviving_vs_delta": 0.1554946005344391,
+   "surviving_norm_ratio": 6.418169021606445,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.15.mlp.up_proj.weight",
+   "delta_norm": 0.6126703023910522,
+   "cos_surviving_vs_delta": 0.15394486486911774,
+   "surviving_norm_ratio": 6.446866989135742,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.15.self_attn.k_proj.weight",
+   "delta_norm": 0.10018276423215866,
+   "cos_surviving_vs_delta": 0.14688976109027863,
+   "surviving_norm_ratio": 6.724750995635986,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.15.self_attn.o_proj.weight",
+   "delta_norm": 0.26401129364967346,
+   "cos_surviving_vs_delta": 0.16514791548252106,
+   "surviving_norm_ratio": 6.069102764129639,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.15.self_attn.q_proj.weight",
+   "delta_norm": 0.2540377080440521,
+   "cos_surviving_vs_delta": 0.15318603813648224,
+   "surviving_norm_ratio": 6.477442264556885,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.15.self_attn.v_proj.weight",
+   "delta_norm": 0.1118282675743103,
+   "cos_surviving_vs_delta": 0.1602042019367218,
+   "surviving_norm_ratio": 6.281303405761719,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.16.mlp.down_proj.weight",
+   "delta_norm": 0.2806496024131775,
+   "cos_surviving_vs_delta": 0.10889151692390442,
+   "surviving_norm_ratio": 9.1510009765625,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.16.mlp.gate_proj.weight",
+   "delta_norm": 0.6208029985427856,
+   "cos_surviving_vs_delta": 0.1558678150177002,
+   "surviving_norm_ratio": 6.366650104522705,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.16.mlp.up_proj.weight",
+   "delta_norm": 0.6447104215621948,
+   "cos_surviving_vs_delta": 0.1590542197227478,
+   "surviving_norm_ratio": 6.260349273681641,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.16.self_attn.k_proj.weight",
+   "delta_norm": 0.10284826159477234,
+   "cos_surviving_vs_delta": 0.15760064125061035,
+   "surviving_norm_ratio": 6.316526412963867,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.16.self_attn.o_proj.weight",
+   "delta_norm": 0.2571204602718353,
+   "cos_surviving_vs_delta": 0.16537106037139893,
+   "surviving_norm_ratio": 6.051208019256592,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.16.self_attn.q_proj.weight",
+   "delta_norm": 0.250580370426178,
+   "cos_surviving_vs_delta": 0.1564122438430786,
+   "surviving_norm_ratio": 6.422553062438965,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.16.self_attn.v_proj.weight",
+   "delta_norm": 0.10769595205783844,
+   "cos_surviving_vs_delta": 0.16238823533058167,
+   "surviving_norm_ratio": 6.125638961791992,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.17.mlp.down_proj.weight",
+   "delta_norm": 0.28839313983917236,
+   "cos_surviving_vs_delta": 0.10903921723365784,
+   "surviving_norm_ratio": 9.100662231445312,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.17.mlp.gate_proj.weight",
+   "delta_norm": 0.6169766783714294,
+   "cos_surviving_vs_delta": 0.15536612272262573,
+   "surviving_norm_ratio": 6.3966875076293945,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.17.mlp.up_proj.weight",
+   "delta_norm": 0.623753011226654,
+   "cos_surviving_vs_delta": 0.15487267076969147,
+   "surviving_norm_ratio": 6.457205295562744,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.17.self_attn.k_proj.weight",
+   "delta_norm": 0.10570826381444931,
+   "cos_surviving_vs_delta": 0.17450395226478577,
+   "surviving_norm_ratio": 5.638441562652588,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.17.self_attn.o_proj.weight",
+   "delta_norm": 0.26679718494415283,
+   "cos_surviving_vs_delta": 0.1631270945072174,
+   "surviving_norm_ratio": 6.081342697143555,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.17.self_attn.q_proj.weight",
+   "delta_norm": 0.25302621722221375,
+   "cos_surviving_vs_delta": 0.16088946163654327,
+   "surviving_norm_ratio": 6.1461052894592285,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.17.self_attn.v_proj.weight",
+   "delta_norm": 0.11006856709718704,
+   "cos_surviving_vs_delta": 0.15205052495002747,
+   "surviving_norm_ratio": 6.492058277130127,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.18.mlp.down_proj.weight",
+   "delta_norm": 0.2720952332019806,
+   "cos_surviving_vs_delta": 0.10441455245018005,
+   "surviving_norm_ratio": 9.513891220092773,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.18.mlp.gate_proj.weight",
+   "delta_norm": 0.6332650780677795,
+   "cos_surviving_vs_delta": 0.15709809958934784,
+   "surviving_norm_ratio": 6.363646030426025,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.18.mlp.up_proj.weight",
+   "delta_norm": 0.6264241933822632,
+   "cos_surviving_vs_delta": 0.15426169335842133,
+   "surviving_norm_ratio": 6.452425479888916,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.18.self_attn.k_proj.weight",
+   "delta_norm": 0.09234309941530228,
+   "cos_surviving_vs_delta": 0.1487886607646942,
+   "surviving_norm_ratio": 6.74132776260376,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.18.self_attn.o_proj.weight",
+   "delta_norm": 0.2585465908050537,
+   "cos_surviving_vs_delta": 0.16444341838359833,
+   "surviving_norm_ratio": 6.116031646728516,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.18.self_attn.q_proj.weight",
+   "delta_norm": 0.23766180872917175,
+   "cos_surviving_vs_delta": 0.15316714346408844,
+   "surviving_norm_ratio": 6.460200309753418,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.18.self_attn.v_proj.weight",
+   "delta_norm": 0.10593941807746887,
+   "cos_surviving_vs_delta": 0.15619415044784546,
+   "surviving_norm_ratio": 6.365912437438965,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.19.mlp.down_proj.weight",
+   "delta_norm": 0.2832266092300415,
+   "cos_surviving_vs_delta": 0.10413271188735962,
+   "surviving_norm_ratio": 9.560294151306152,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.19.mlp.gate_proj.weight",
+   "delta_norm": 0.6415343880653381,
+   "cos_surviving_vs_delta": 0.1576194167137146,
+   "surviving_norm_ratio": 6.302718162536621,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.19.mlp.up_proj.weight",
+   "delta_norm": 0.6390729546546936,
+   "cos_surviving_vs_delta": 0.15326549112796783,
+   "surviving_norm_ratio": 6.510640621185303,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.19.self_attn.k_proj.weight",
+   "delta_norm": 0.10333485156297684,
+   "cos_surviving_vs_delta": 0.17521518468856812,
+   "surviving_norm_ratio": 5.692878246307373,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.19.self_attn.o_proj.weight",
+   "delta_norm": 0.2747512757778168,
+   "cos_surviving_vs_delta": 0.1681971251964569,
+   "surviving_norm_ratio": 5.933920383453369,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.19.self_attn.q_proj.weight",
+   "delta_norm": 0.26250725984573364,
+   "cos_surviving_vs_delta": 0.16421827673912048,
+   "surviving_norm_ratio": 6.135148048400879,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.19.self_attn.v_proj.weight",
+   "delta_norm": 0.11657468229532242,
+   "cos_surviving_vs_delta": 0.1563313901424408,
+   "surviving_norm_ratio": 6.21616792678833,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.2.mlp.down_proj.weight",
+   "delta_norm": 0.3202442228794098,
+   "cos_surviving_vs_delta": 0.11579015851020813,
+   "surviving_norm_ratio": 8.578292846679688,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.2.mlp.gate_proj.weight",
+   "delta_norm": 0.6429473757743835,
+   "cos_surviving_vs_delta": 0.14454804360866547,
+   "surviving_norm_ratio": 6.894285678863525,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.2.mlp.up_proj.weight",
+   "delta_norm": 0.6408215165138245,
+   "cos_surviving_vs_delta": 0.16104656457901,
+   "surviving_norm_ratio": 6.174635410308838,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.2.self_attn.k_proj.weight",
+   "delta_norm": 0.10653375834226608,
+   "cos_surviving_vs_delta": 0.13842612504959106,
+   "surviving_norm_ratio": 7.070636749267578,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.2.self_attn.o_proj.weight",
+   "delta_norm": 0.2739160358905792,
+   "cos_surviving_vs_delta": 0.16952519118785858,
+   "surviving_norm_ratio": 5.889049053192139,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.2.self_attn.q_proj.weight",
+   "delta_norm": 0.26203012466430664,
+   "cos_surviving_vs_delta": 0.15282201766967773,
+   "surviving_norm_ratio": 6.489799499511719,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.2.self_attn.v_proj.weight",
+   "delta_norm": 0.10980971902608871,
+   "cos_surviving_vs_delta": 0.17268922924995422,
+   "surviving_norm_ratio": 5.728087425231934,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.20.mlp.down_proj.weight",
+   "delta_norm": 0.28333717584609985,
+   "cos_surviving_vs_delta": 0.10462399572134018,
+   "surviving_norm_ratio": 9.502821922302246,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.20.mlp.gate_proj.weight",
+   "delta_norm": 0.6486310958862305,
+   "cos_surviving_vs_delta": 0.15801295638084412,
+   "surviving_norm_ratio": 6.301026821136475,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.20.mlp.up_proj.weight",
+   "delta_norm": 0.631434977054596,
+   "cos_surviving_vs_delta": 0.1521172821521759,
+   "surviving_norm_ratio": 6.531015872955322,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.20.self_attn.k_proj.weight",
+   "delta_norm": 0.10426478832960129,
+   "cos_surviving_vs_delta": 0.16740745306015015,
+   "surviving_norm_ratio": 5.927773475646973,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.20.self_attn.o_proj.weight",
+   "delta_norm": 0.2652193009853363,
+   "cos_surviving_vs_delta": 0.15964481234550476,
+   "surviving_norm_ratio": 6.205135822296143,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.20.self_attn.q_proj.weight",
+   "delta_norm": 0.2569580674171448,
+   "cos_surviving_vs_delta": 0.15577468276023865,
+   "surviving_norm_ratio": 6.403365135192871,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.20.self_attn.v_proj.weight",
+   "delta_norm": 0.1114296093583107,
+   "cos_surviving_vs_delta": 0.1373307704925537,
+   "surviving_norm_ratio": 7.028439044952393,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.21.mlp.down_proj.weight",
+   "delta_norm": 0.2897762656211853,
+   "cos_surviving_vs_delta": 0.10541443526744843,
+   "surviving_norm_ratio": 9.401754379272461,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.21.mlp.gate_proj.weight",
+   "delta_norm": 0.6335451602935791,
+   "cos_surviving_vs_delta": 0.1550743579864502,
+   "surviving_norm_ratio": 6.426908493041992,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.21.mlp.up_proj.weight",
+   "delta_norm": 0.64654940366745,
+   "cos_surviving_vs_delta": 0.1526363492012024,
+   "surviving_norm_ratio": 6.516382694244385,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.21.self_attn.k_proj.weight",
+   "delta_norm": 0.10631208121776581,
+   "cos_surviving_vs_delta": 0.1723366379737854,
+   "surviving_norm_ratio": 5.677796363830566,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.21.self_attn.o_proj.weight",
+   "delta_norm": 0.26420456171035767,
+   "cos_surviving_vs_delta": 0.15851160883903503,
+   "surviving_norm_ratio": 6.312176704406738,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.21.self_attn.q_proj.weight",
+   "delta_norm": 0.2589515745639801,
+   "cos_surviving_vs_delta": 0.1600380837917328,
+   "surviving_norm_ratio": 6.1710991859436035,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.21.self_attn.v_proj.weight",
+   "delta_norm": 0.11130592226982117,
+   "cos_surviving_vs_delta": 0.14397922158241272,
+   "surviving_norm_ratio": 6.8994574546813965,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.22.mlp.down_proj.weight",
+   "delta_norm": 0.2946908175945282,
+   "cos_surviving_vs_delta": 0.10594905912876129,
+   "surviving_norm_ratio": 9.346552848815918,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.22.mlp.gate_proj.weight",
+   "delta_norm": 0.6376149654388428,
+   "cos_surviving_vs_delta": 0.15453048050403595,
+   "surviving_norm_ratio": 6.457583904266357,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.22.mlp.up_proj.weight",
+   "delta_norm": 0.653922438621521,
+   "cos_surviving_vs_delta": 0.1538706123828888,
+   "surviving_norm_ratio": 6.468804359436035,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.22.self_attn.k_proj.weight",
+   "delta_norm": 0.1040177047252655,
+   "cos_surviving_vs_delta": 0.15733957290649414,
+   "surviving_norm_ratio": 6.3539533615112305,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.22.self_attn.o_proj.weight",
+   "delta_norm": 0.2790243923664093,
+   "cos_surviving_vs_delta": 0.16206949949264526,
+   "surviving_norm_ratio": 6.13030481338501,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.22.self_attn.q_proj.weight",
+   "delta_norm": 0.2688368260860443,
+   "cos_surviving_vs_delta": 0.15684403479099274,
+   "surviving_norm_ratio": 6.355399131774902,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.22.self_attn.v_proj.weight",
+   "delta_norm": 0.11563659459352493,
+   "cos_surviving_vs_delta": 0.14351405203342438,
+   "surviving_norm_ratio": 6.8668975830078125,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.23.mlp.down_proj.weight",
+   "delta_norm": 0.29316750168800354,
+   "cos_surviving_vs_delta": 0.10477790236473083,
+   "surviving_norm_ratio": 9.489306449890137,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.23.mlp.gate_proj.weight",
+   "delta_norm": 0.6474528312683105,
+   "cos_surviving_vs_delta": 0.15543913841247559,
+   "surviving_norm_ratio": 6.421968460083008,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.23.mlp.up_proj.weight",
+   "delta_norm": 0.6562038660049438,
+   "cos_surviving_vs_delta": 0.15298694372177124,
+   "surviving_norm_ratio": 6.520632743835449,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.23.self_attn.k_proj.weight",
+   "delta_norm": 0.10691915452480316,
+   "cos_surviving_vs_delta": 0.1764720380306244,
+   "surviving_norm_ratio": 5.6568217277526855,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.23.self_attn.o_proj.weight",
+   "delta_norm": 0.2696833610534668,
+   "cos_surviving_vs_delta": 0.15931260585784912,
+   "surviving_norm_ratio": 6.2572479248046875,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.23.self_attn.q_proj.weight",
+   "delta_norm": 0.2562793791294098,
+   "cos_surviving_vs_delta": 0.1561315655708313,
+   "surviving_norm_ratio": 6.351950645446777,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.23.self_attn.v_proj.weight",
+   "delta_norm": 0.11797670274972916,
+   "cos_surviving_vs_delta": 0.14249688386917114,
+   "surviving_norm_ratio": 6.935786247253418,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.24.mlp.down_proj.weight",
+   "delta_norm": 0.2918526828289032,
+   "cos_surviving_vs_delta": 0.10396461188793182,
+   "surviving_norm_ratio": 9.546381950378418,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.24.mlp.gate_proj.weight",
+   "delta_norm": 0.642070472240448,
+   "cos_surviving_vs_delta": 0.15595681965351105,
+   "surviving_norm_ratio": 6.408814430236816,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.24.mlp.up_proj.weight",
+   "delta_norm": 0.6688320636749268,
+   "cos_surviving_vs_delta": 0.1544342041015625,
+   "surviving_norm_ratio": 6.451361656188965,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.24.self_attn.k_proj.weight",
+   "delta_norm": 0.11043499410152435,
+   "cos_surviving_vs_delta": 0.17454972863197327,
+   "surviving_norm_ratio": 5.823540687561035,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.24.self_attn.o_proj.weight",
+   "delta_norm": 0.2905772626399994,
+   "cos_surviving_vs_delta": 0.15767328441143036,
+   "surviving_norm_ratio": 6.316851615905762,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.24.self_attn.q_proj.weight",
+   "delta_norm": 0.2680057883262634,
+   "cos_surviving_vs_delta": 0.1605355441570282,
+   "surviving_norm_ratio": 6.25423002243042,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.24.self_attn.v_proj.weight",
+   "delta_norm": 0.11405831575393677,
+   "cos_surviving_vs_delta": 0.12896360456943512,
+   "surviving_norm_ratio": 7.581142425537109,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.25.mlp.down_proj.weight",
+   "delta_norm": 0.3059113025665283,
+   "cos_surviving_vs_delta": 0.10566245019435883,
+   "surviving_norm_ratio": 9.42646312713623,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.25.mlp.gate_proj.weight",
+   "delta_norm": 0.6434586644172668,
+   "cos_surviving_vs_delta": 0.15686000883579254,
+   "surviving_norm_ratio": 6.33991003036499,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.25.mlp.up_proj.weight",
+   "delta_norm": 0.6434699296951294,
+   "cos_surviving_vs_delta": 0.1506873071193695,
+   "surviving_norm_ratio": 6.610673904418945,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.25.self_attn.k_proj.weight",
+   "delta_norm": 0.10980066657066345,
+   "cos_surviving_vs_delta": 0.18642570078372955,
+   "surviving_norm_ratio": 5.329320430755615,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.25.self_attn.o_proj.weight",
+   "delta_norm": 0.27451351284980774,
+   "cos_surviving_vs_delta": 0.1603081226348877,
+   "surviving_norm_ratio": 6.270325183868408,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.25.self_attn.q_proj.weight",
+   "delta_norm": 0.2599809169769287,
+   "cos_surviving_vs_delta": 0.1569877713918686,
+   "surviving_norm_ratio": 6.346569061279297,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.25.self_attn.v_proj.weight",
+   "delta_norm": 0.11716073006391525,
+   "cos_surviving_vs_delta": 0.1478446125984192,
+   "surviving_norm_ratio": 6.925212860107422,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.26.mlp.down_proj.weight",
+   "delta_norm": 0.3078852891921997,
+   "cos_surviving_vs_delta": 0.10687826573848724,
+   "surviving_norm_ratio": 9.286834716796875,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.26.mlp.gate_proj.weight",
+   "delta_norm": 0.6533614993095398,
+   "cos_surviving_vs_delta": 0.16001418232917786,
+   "surviving_norm_ratio": 6.245517730712891,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.26.mlp.up_proj.weight",
+   "delta_norm": 0.6666369438171387,
+   "cos_surviving_vs_delta": 0.15319472551345825,
+   "surviving_norm_ratio": 6.4982686042785645,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.26.self_attn.k_proj.weight",
+   "delta_norm": 0.10061235725879669,
+   "cos_surviving_vs_delta": 0.17148464918136597,
+   "surviving_norm_ratio": 5.897491931915283,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.26.self_attn.o_proj.weight",
+   "delta_norm": 0.2819578945636749,
+   "cos_surviving_vs_delta": 0.14706528186798096,
+   "surviving_norm_ratio": 6.724284648895264,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.26.self_attn.q_proj.weight",
+   "delta_norm": 0.2550524175167084,
+   "cos_surviving_vs_delta": 0.16093593835830688,
+   "surviving_norm_ratio": 6.196565628051758,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.26.self_attn.v_proj.weight",
+   "delta_norm": 0.11943071335554123,
+   "cos_surviving_vs_delta": 0.12084084749221802,
+   "surviving_norm_ratio": 8.197713851928711,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.27.mlp.down_proj.weight",
+   "delta_norm": 0.281053751707077,
+   "cos_surviving_vs_delta": 0.11032847315073013,
+   "surviving_norm_ratio": 9.017454147338867,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.27.mlp.gate_proj.weight",
+   "delta_norm": 0.6486808061599731,
+   "cos_surviving_vs_delta": 0.1591108739376068,
+   "surviving_norm_ratio": 6.275146007537842,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.27.mlp.up_proj.weight",
+   "delta_norm": 0.6260190606117249,
+   "cos_surviving_vs_delta": 0.1538955718278885,
+   "surviving_norm_ratio": 6.477146625518799,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.27.self_attn.k_proj.weight",
+   "delta_norm": 0.09851641952991486,
+   "cos_surviving_vs_delta": 0.18408145010471344,
+   "surviving_norm_ratio": 5.38109827041626,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.27.self_attn.o_proj.weight",
+   "delta_norm": 0.28685078024864197,
+   "cos_surviving_vs_delta": 0.15564686059951782,
+   "surviving_norm_ratio": 6.368940353393555,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.27.self_attn.q_proj.weight",
+   "delta_norm": 0.2537756860256195,
+   "cos_surviving_vs_delta": 0.1627935767173767,
+   "surviving_norm_ratio": 6.119051456451416,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.27.self_attn.v_proj.weight",
+   "delta_norm": 0.11686675250530243,
+   "cos_surviving_vs_delta": 0.123360276222229,
+   "surviving_norm_ratio": 8.130467414855957,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.3.mlp.down_proj.weight",
+   "delta_norm": 0.2859955430030823,
+   "cos_surviving_vs_delta": 0.10944202542304993,
+   "surviving_norm_ratio": 9.081626892089844,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.3.mlp.gate_proj.weight",
+   "delta_norm": 0.6513286828994751,
+   "cos_surviving_vs_delta": 0.14344412088394165,
+   "surviving_norm_ratio": 6.935874938964844,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.3.mlp.up_proj.weight",
+   "delta_norm": 0.6501216888427734,
+   "cos_surviving_vs_delta": 0.16535663604736328,
+   "surviving_norm_ratio": 6.034019470214844,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.3.self_attn.k_proj.weight",
+   "delta_norm": 0.10349174588918686,
+   "cos_surviving_vs_delta": 0.1357794851064682,
+   "surviving_norm_ratio": 7.275251865386963,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.3.self_attn.o_proj.weight",
+   "delta_norm": 0.2700463831424713,
+   "cos_surviving_vs_delta": 0.16689923405647278,
+   "surviving_norm_ratio": 6.018454074859619,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.3.self_attn.q_proj.weight",
+   "delta_norm": 0.26135894656181335,
+   "cos_surviving_vs_delta": 0.14971143007278442,
+   "surviving_norm_ratio": 6.73445463180542,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.3.self_attn.v_proj.weight",
+   "delta_norm": 0.10886844247579575,
+   "cos_surviving_vs_delta": 0.16353631019592285,
+   "surviving_norm_ratio": 6.05870246887207,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.4.mlp.down_proj.weight",
+   "delta_norm": 0.2838785648345947,
+   "cos_surviving_vs_delta": 0.10821253061294556,
+   "surviving_norm_ratio": 9.173554420471191,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.4.mlp.gate_proj.weight",
+   "delta_norm": 0.6330839395523071,
+   "cos_surviving_vs_delta": 0.14445140957832336,
+   "surviving_norm_ratio": 6.880305767059326,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.4.mlp.up_proj.weight",
+   "delta_norm": 0.6340784430503845,
+   "cos_surviving_vs_delta": 0.1617809236049652,
+   "surviving_norm_ratio": 6.161783695220947,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.4.self_attn.k_proj.weight",
+   "delta_norm": 0.11062294244766235,
+   "cos_surviving_vs_delta": 0.144759863615036,
+   "surviving_norm_ratio": 6.832112789154053,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.4.self_attn.o_proj.weight",
+   "delta_norm": 0.2677266001701355,
+   "cos_surviving_vs_delta": 0.16494542360305786,
+   "surviving_norm_ratio": 6.042788505554199,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.4.self_attn.q_proj.weight",
+   "delta_norm": 0.26001492142677307,
+   "cos_surviving_vs_delta": 0.15168273448944092,
+   "surviving_norm_ratio": 6.61646842956543,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.4.self_attn.v_proj.weight",
+   "delta_norm": 0.11259286850690842,
+   "cos_surviving_vs_delta": 0.16127905249595642,
+   "surviving_norm_ratio": 6.128549575805664,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.5.mlp.down_proj.weight",
+   "delta_norm": 0.29961973428726196,
+   "cos_surviving_vs_delta": 0.1125510036945343,
+   "surviving_norm_ratio": 8.81959056854248,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.5.mlp.gate_proj.weight",
+   "delta_norm": 0.6431173086166382,
+   "cos_surviving_vs_delta": 0.145435631275177,
+   "surviving_norm_ratio": 6.865100860595703,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.5.mlp.up_proj.weight",
+   "delta_norm": 0.6383374333381653,
+   "cos_surviving_vs_delta": 0.16139669716358185,
+   "surviving_norm_ratio": 6.159810543060303,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.5.self_attn.k_proj.weight",
+   "delta_norm": 0.09959667176008224,
+   "cos_surviving_vs_delta": 0.14396001398563385,
+   "surviving_norm_ratio": 6.674413204193115,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.5.self_attn.o_proj.weight",
+   "delta_norm": 0.26076483726501465,
+   "cos_surviving_vs_delta": 0.1607091724872589,
+   "surviving_norm_ratio": 6.254499435424805,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.5.self_attn.q_proj.weight",
+   "delta_norm": 0.25474798679351807,
+   "cos_surviving_vs_delta": 0.15277859568595886,
+   "surviving_norm_ratio": 6.490915298461914,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.5.self_attn.v_proj.weight",
+   "delta_norm": 0.10538425296545029,
+   "cos_surviving_vs_delta": 0.1478545367717743,
+   "surviving_norm_ratio": 6.703130722045898,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.6.mlp.down_proj.weight",
+   "delta_norm": 0.29108884930610657,
+   "cos_surviving_vs_delta": 0.10646699368953705,
+   "surviving_norm_ratio": 9.26240062713623,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.6.mlp.gate_proj.weight",
+   "delta_norm": 0.6432750821113586,
+   "cos_surviving_vs_delta": 0.15089040994644165,
+   "surviving_norm_ratio": 6.591937065124512,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.6.mlp.up_proj.weight",
+   "delta_norm": 0.6392295956611633,
+   "cos_surviving_vs_delta": 0.1569078266620636,
+   "surviving_norm_ratio": 6.3625078201293945,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.6.self_attn.k_proj.weight",
+   "delta_norm": 0.10504601150751114,
+   "cos_surviving_vs_delta": 0.14125382900238037,
+   "surviving_norm_ratio": 7.0313591957092285,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.6.self_attn.o_proj.weight",
+   "delta_norm": 0.267404168844223,
+   "cos_surviving_vs_delta": 0.17201142013072968,
+   "surviving_norm_ratio": 5.829903602600098,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.6.self_attn.q_proj.weight",
+   "delta_norm": 0.24211877584457397,
+   "cos_surviving_vs_delta": 0.14871913194656372,
+   "surviving_norm_ratio": 6.7827534675598145,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.6.self_attn.v_proj.weight",
+   "delta_norm": 0.10839087516069412,
+   "cos_surviving_vs_delta": 0.16121959686279297,
+   "surviving_norm_ratio": 6.1979827880859375,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.7.mlp.down_proj.weight",
+   "delta_norm": 0.29059407114982605,
+   "cos_surviving_vs_delta": 0.10499866306781769,
+   "surviving_norm_ratio": 9.4017972946167,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.7.mlp.gate_proj.weight",
+   "delta_norm": 0.6321440935134888,
+   "cos_surviving_vs_delta": 0.15153929591178894,
+   "surviving_norm_ratio": 6.57122802734375,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.7.mlp.up_proj.weight",
+   "delta_norm": 0.6410767436027527,
+   "cos_surviving_vs_delta": 0.15540847182273865,
+   "surviving_norm_ratio": 6.449910640716553,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.7.self_attn.k_proj.weight",
+   "delta_norm": 0.10867396742105484,
+   "cos_surviving_vs_delta": 0.15140658617019653,
+   "surviving_norm_ratio": 6.745248317718506,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.7.self_attn.o_proj.weight",
+   "delta_norm": 0.2738018333911896,
+   "cos_surviving_vs_delta": 0.16794797778129578,
+   "surviving_norm_ratio": 5.874732971191406,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.7.self_attn.q_proj.weight",
+   "delta_norm": 0.2669682502746582,
+   "cos_surviving_vs_delta": 0.1566312313079834,
+   "surviving_norm_ratio": 6.3866448402404785,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.7.self_attn.v_proj.weight",
+   "delta_norm": 0.10877728462219238,
+   "cos_surviving_vs_delta": 0.16040349006652832,
+   "surviving_norm_ratio": 6.298664569854736,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.8.mlp.down_proj.weight",
+   "delta_norm": 0.2877534031867981,
+   "cos_surviving_vs_delta": 0.10614679753780365,
+   "surviving_norm_ratio": 9.307394027709961,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.8.mlp.gate_proj.weight",
+   "delta_norm": 0.6354402303695679,
+   "cos_surviving_vs_delta": 0.15316559374332428,
+   "surviving_norm_ratio": 6.521579265594482,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.8.mlp.up_proj.weight",
+   "delta_norm": 0.6372039914131165,
+   "cos_surviving_vs_delta": 0.15598687529563904,
+   "surviving_norm_ratio": 6.393070220947266,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.8.self_attn.k_proj.weight",
+   "delta_norm": 0.10427360236644745,
+   "cos_surviving_vs_delta": 0.1462203860282898,
+   "surviving_norm_ratio": 6.847213268280029,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.8.self_attn.o_proj.weight",
+   "delta_norm": 0.26542046666145325,
+   "cos_surviving_vs_delta": 0.1649577021598816,
+   "surviving_norm_ratio": 5.964521884918213,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.8.self_attn.q_proj.weight",
+   "delta_norm": 0.2538958191871643,
+   "cos_surviving_vs_delta": 0.15276417136192322,
+   "surviving_norm_ratio": 6.528003215789795,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.8.self_attn.v_proj.weight",
+   "delta_norm": 0.10916858911514282,
+   "cos_surviving_vs_delta": 0.16167712211608887,
+   "surviving_norm_ratio": 6.148568630218506,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.9.mlp.down_proj.weight",
+   "delta_norm": 0.2792088985443115,
+   "cos_surviving_vs_delta": 0.10439622402191162,
+   "surviving_norm_ratio": 9.492388725280762,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.9.mlp.gate_proj.weight",
+   "delta_norm": 0.6317402124404907,
+   "cos_surviving_vs_delta": 0.15414702892303467,
+   "surviving_norm_ratio": 6.454002380371094,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.9.mlp.up_proj.weight",
+   "delta_norm": 0.6253825426101685,
+   "cos_surviving_vs_delta": 0.15406370162963867,
+   "surviving_norm_ratio": 6.466673374176025,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.9.self_attn.k_proj.weight",
+   "delta_norm": 0.09948676079511642,
+   "cos_surviving_vs_delta": 0.13677018880844116,
+   "surviving_norm_ratio": 7.089841842651367,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.9.self_attn.o_proj.weight",
+   "delta_norm": 0.26783275604248047,
+   "cos_surviving_vs_delta": 0.16887938976287842,
+   "surviving_norm_ratio": 5.937280178070068,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.9.self_attn.q_proj.weight",
+   "delta_norm": 0.255426287651062,
+   "cos_surviving_vs_delta": 0.1510595828294754,
+   "surviving_norm_ratio": 6.6194353103637695,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  },
+  {
+   "tensor": "model.layers.9.self_attn.v_proj.weight",
+   "delta_norm": 0.11086498200893402,
+   "cos_surviving_vs_delta": 0.1660190373659134,
+   "surviving_norm_ratio": 6.164077281951904,
+   "closer_to_merged_than_base": true,
+   "matches_requantized_merged": true
+  }
+ ]
+}

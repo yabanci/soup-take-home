@@ -1,0 +1,23 @@
+[2026-11-26T19:20:43] $ ../.venv312/bin/soup merge --adapter ./output --output ./merged-4bit-soup --dtype float16 --save-format 4bit
+[2026-11-26T19:20:43] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-26T19:20:43] │ Adapter: output                                                              │
+[2026-11-26T19:20:43] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-26T19:20:43] │ Output:  merged-4bit-soup                                                    │
+[2026-11-26T19:20:43] │ Dtype:   float16                                                             │
+[2026-11-26T19:20:43] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:44] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-26T19:20:46] Loading LoRA adapter: output...
+[2026-11-26T19:20:46] Merging weights...
+[2026-11-26T19:20:47] Staging fp16 merge in .soup_4bit_merge_5bu75cc5...
+[2026-11-26T19:20:47] Re-loading + saving BNB-4bit merge (4bit) to merged-4bit-soup...
+[2026-11-26T19:20:52] The tokenizer you are loading from '~/Projects/learn/soup-ai-engineer-task/work/.soup_4bit_merge_5bu75cc5' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:20:52] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-26T19:20:52] │ Output: merged-4bit-soup                                                     │
+[2026-11-26T19:20:52] │ Size:   1.1 GB                                                               │
+[2026-11-26T19:20:52] │                                                                              │
+[2026-11-26T19:20:52] │ Next steps:                                                                  │
+[2026-11-26T19:20:52] │   soup chat --model merged-4bit-soup                                         │
+[2026-11-26T19:20:52] │   soup push --model merged-4bit-soup --repo user/model                       │
+[2026-11-26T19:20:52] │   soup export --model merged-4bit-soup --format gguf                         │
+[2026-11-26T19:20:52] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:52] exit_code=0

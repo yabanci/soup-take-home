@@ -1,0 +1,10 @@
+[2026-11-12T09:42:36] $ ../.venv312/bin/python -m mlx_lm convert --hf-path Qwen/Qwen2.5-1.5B-Instruct --mlx-path base_q4 -q --q-bits 4 --q-group-size 64
+[2026-11-12T09:42:43] [INFO] Loading
+[2026-11-12T09:42:43] 
+[2026-11-12T09:42:43] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-11-12T09:42:43] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1377.96it/s]
+[2026-11-12T09:42:46] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-12T09:42:46] [INFO] Using dtype: bfloat16
+[2026-11-12T09:42:46] [INFO] Quantizing
+[2026-11-12T09:42:46] [INFO] Quantized model with 4.501 bits per weight.
+[2026-11-12T09:42:47] exit_code=0

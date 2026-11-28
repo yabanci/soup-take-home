@@ -1,0 +1,82 @@
+{
+ "args": {
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "nf4": "merged_distill-4bit-soup",
+  "eval": "data/eval.jsonl",
+  "n": "0",
+  "n_gen": "50",
+  "max_new_tokens": "400",
+  "models": "['merged_nf4_soup']",
+  "out": "results/verify_nf4_distill_generation.json"
+ },
+ "generation": {
+  "merged_nf4_soup": {
+   "n": 50,
+   "format_rate": 0.98,
+   "acc_strict": 0.6,
+   "acc_lastnum": 0.62,
+   "stop_rate": 1.0,
+   "mean_len": 205.96,
+   "seconds": 2090.2115020751953,
+   "samples": [
+    "First, let's calculate how much Samantha has. Since Samantha has $25 more than Carmen, we add $25 to Carmen's amount:\n\n\\[ 100 + 25 = 125 \\]\n\nSo, Samantha has $125.\n\nNext, let's find out how much Daisy has. Daisy has $50 more than Samantha, so we add $50 to Samantha's amount:\n\n\\[ 125 + 50 = 175 \\]\n\nSo, Daisy has $175.\n\nNow, let's add up the amounts that all three girls have together:\n\n\\[ 100 + 125 + 175 = 400 \\]\n\nTherefore, all three girls have a total of $400 combined.\n#### 400",
+    "First, let's determine how long it takes the dog to eat the sausages. Since the dog eats at the same rate as the cat but in \\(\\frac{2}{3}\\) the time the cat takes, we can set up the following proportion:\n\n\\[\n\\text{Dog's time} = \\frac{2}{3} \\times \\text{Cat's time}\n\\]\n\nGiven that the cat takes 30 minutes, we substitute this value into the equation:\n\n\\[\n\\text{Dog's time} = \\frac{2}{3} \\times 30 \\text{ minutes}\n\\]\n\nNow, calculate the dog's time:\n\n\\[\n\\text{Dog's time} = \\frac{2}{3} \\times 30 = 20 \\text{ minutes}\n\\]\n\nNext, we find the total time both the cat and the dog take together:\n\n\\[\n\\text{Total time} = \\text{Cat's time} + \\text{Dog's time} = 30 \\text{ minutes} + 20 \\text{ minutes} = 50 \\text{ minutes}\n\\]\n\nFinally, to find the average time they take, we divide the total time by 2:\n\n\\[\n\\text{Average time} = \\frac{\\text{Total time}}{2} = \\frac{50 \\text{ minutes}}{2} = 25 \\text{ minutes}\n\\]\n#### 25",
+    "First, let's find the average age of the group. The total age of the children is 20, and there are four children, so the average age is:\n\n\\[ \\text{Average age} = \\frac{\\text{Total age}}{\\text{Number of children}} = \\frac{20}{4} = 5 \\]\n\nHelene is twice as old as this average age, so her age is:\n\n\\[ \\text{Helene's age} = 2 \\times 5 = 10 \\]\n\nNow, we know the ages of Akbar (3), Alessandro (4), and Helene (10). Let's denote Wilfred's age as \\( W \\).\n\nThe sum of their ages is given to be 20, so we can write the equation:\n\n\\[ 3 + 4 + 10 + W = 20 \\]\n\nSolving for \\( W \\):\n\n\\[ 17 + W = 20 \\]\n\\[ W = 20 - 17 \\]\n\\[ W = 3 \\]\n\nSo, Wilfred is 3 years old.\n#### 3"
+   ]
+  },
+  "per_row_strict": {
+   "merged_nf4_soup": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ]
+  }
+ }
+}

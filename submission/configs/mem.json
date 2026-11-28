@@ -1,0 +1,89 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "params": {
+    "total": 1543714304,
+    "linear": 1310195712,
+    "embed": 233373696,
+    "lm_head": 0
+  },
+  "token_lengths": {
+    "min": 83,
+    "median": 175.0,
+    "p95": 290,
+    "max": 431,
+    "over_max_length": 0
+  },
+  "train_worst_case": {
+    "seq_len": 431,
+    "tokens_per_step": 1724,
+    "lora_params": 18464768,
+    "bytes": {
+      "weights": 6174857216.0,
+      "lora_weights_fp32": 73859072,
+      "lora_grads_fp32": 73859072,
+      "adamw_states_fp32": 147718144,
+      "checkpointed_layer_inputs": 296583168.0,
+      "one_layer_recompute": 155739264,
+      "logits_fp16": 523875328,
+      "logits_fp32_upcast": 1047750656,
+      "log_softmax_fp32": 1047750656,
+      "logits_grad_fp32": 1047750656,
+      "cuda_context_and_kernels": 450000000.0,
+      "total": 11039743232.0
+    },
+    "gb": {
+      "weights": 6.175,
+      "lora_weights_fp32": 0.074,
+      "lora_grads_fp32": 0.074,
+      "adamw_states_fp32": 0.148,
+      "checkpointed_layer_inputs": 0.297,
+      "one_layer_recompute": 0.156,
+      "logits_fp16": 0.524,
+      "logits_fp32_upcast": 1.048,
+      "log_softmax_fp32": 1.048,
+      "logits_grad_fp32": 1.048,
+      "cuda_context_and_kernels": 0.45,
+      "total": 11.04
+    }
+  },
+  "train_typical": {
+    "seq_len": 290,
+    "tokens_per_step": 1160,
+    "lora_params": 18464768,
+    "bytes": {
+      "weights": 6174857216.0,
+      "lora_weights_fp32": 73859072,
+      "lora_grads_fp32": 73859072,
+      "adamw_states_fp32": 147718144,
+      "checkpointed_layer_inputs": 199557120.0,
+      "one_layer_recompute": 104789760,
+      "logits_fp16": 352491520,
+      "logits_fp32_upcast": 704983040,
+      "log_softmax_fp32": 704983040,
+      "logits_grad_fp32": 704983040,
+      "cuda_context_and_kernels": 450000000.0,
+      "total": 9692081024.0
+    },
+    "gb": {
+      "weights": 6.175,
+      "lora_weights_fp32": 0.074,
+      "lora_grads_fp32": 0.074,
+      "adamw_states_fp32": 0.148,
+      "checkpointed_layer_inputs": 0.2,
+      "one_layer_recompute": 0.105,
+      "logits_fp16": 0.352,
+      "logits_fp32_upcast": 0.705,
+      "log_softmax_fp32": 0.705,
+      "logits_grad_fp32": 0.705,
+      "cuda_context_and_kernels": 0.45,
+      "total": 9.692
+    }
+  },
+  "export": {
+    "merge_soup_cpu_ram_gb": 6.17,
+    "merge_soup_gpu_gb": 0.0,
+    "merge_if_on_gpu_fp16_gb": 4.0,
+    "q4_resident_gb": 1.14,
+    "q4_load_peak_gpu_gb": 2.53
+  }
+}

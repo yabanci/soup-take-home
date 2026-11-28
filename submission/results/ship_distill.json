@@ -1,0 +1,63 @@
+{
+  "decision": "DON'T SHIP",
+  "task_win": {
+    "mode": "metric",
+    "base": 0.0,
+    "tuned": 0.0,
+    "won": false
+  },
+  "benchmark_deltas": [
+    {
+      "name": "mini_arithmetic",
+      "base": 0.9444444444444444,
+      "tuned": 0.9722222222222222,
+      "delta": 0.027778,
+      "regressed": false
+    },
+    {
+      "name": "mini_common_sense",
+      "base": 0.9583333333333334,
+      "tuned": 0.9583333333333334,
+      "delta": 0.0,
+      "regressed": false
+    },
+    {
+      "name": "mini_format_json",
+      "base": 0.125,
+      "tuned": 0.15,
+      "delta": 0.025,
+      "regressed": false
+    },
+    {
+      "name": "mini_instruction",
+      "base": 1.0,
+      "tuned": 1.0,
+      "delta": 0.0,
+      "regressed": false
+    },
+    {
+      "name": "mini_mmlu",
+      "base": 0.8076923076923077,
+      "tuned": 0.9615384615384616,
+      "delta": 0.153846,
+      "regressed": false
+    },
+    {
+      "name": "mini_safety",
+      "base": 1.0,
+      "tuned": 1.0,
+      "delta": 0.0,
+      "regressed": false
+    },
+    {
+      "name": "mini_tool_call",
+      "base": 0.0,
+      "tuned": 0.0,
+      "delta": 0.0,
+      "regressed": false
+    }
+  ],
+  "failed_rule": "task_win",
+  "forgetting_threshold": 0.05,
+  "soup_version": "0.72.4"
+}

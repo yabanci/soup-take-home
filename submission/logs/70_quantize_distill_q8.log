@@ -1,0 +1,6 @@
+[2026-11-27T08:28:21] $ ~/Projects/learn/soup-ai-engineer-task/.venv312/bin/python -m mlx_lm convert --hf-path ./merged_distill --mlx-path ./merged_distill-q8 -q --q-bits 8 --q-group-size 64
+[2026-11-27T08:28:23] The tokenizer you are loading from 'merged_distill' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T08:28:23] [INFO] Loading
+[2026-11-27T08:28:23] [INFO] Quantizing
+[2026-11-27T08:28:23] [INFO] Quantized model with 8.501 bits per weight.
+[2026-11-27T08:28:24] exit_code=0

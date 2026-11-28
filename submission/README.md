@@ -1,0 +1,45 @@
+# Soup take-home — submission contents
+
+- `../report/REPORT.pdf` / `../report/REPORT.md` — the 2-page report.
+- `logs/` — raw timestamped logs of every step, numbered in pipeline order:
+  - training: `10_train_main.log`, which ran on the Mac mini;
+  - the two killed laptop runs: `*_killed_run1/2.log`;
+  - verification attempts that crashed: `*_failed_run1.log`;
+  - NF4 generation runs killed by a host process reaper: `*_reaped_run1/2.log`.
+- `logs/memory_samples.csv` — 1 Hz process and system memory per phase. It replaces `nvidia-smi`, since no NVIDIA GPU was used (see the report).
+- `results/` — machine-readable outputs:
+  - `verify_main*.json` — the trained adapter;
+  - `verify_ctrl_{zero,noise}.json` — the controls;
+  - `verify_nf4_*.json` — Soup's NF4 artifact;
+  - `ship_adapter.json` — `soup ship`;
+  - `trainer_state_main.json` — the loss curve;
+  - `pip_freeze.txt`.
+- `../src/` — pipeline and checks:
+  - the part-2 verification scripts: `verify.py` (CUDA), `verify_mlx.py` (Apple Silicon), `verify_nf4.py` and `verify_nf4_behaviour.py` (Soup NF4 artifact);
+  - the null-adapter controls: `make_null_adapters.py`;
+  - the memory estimate: `mem_budget.py`;
+  - the step runner: `run_logged.py`;
+  - the full post-training chain: `post_train.sh`.
+- v2 (self-distillation):
+  - `../src/distill_data.py` — rejection-sampled teacher data, written to `data/train_distill.jsonl`;
+  - `../src/distill_pipeline.sh` — logs `6x_*`, `results/verify_distill_gen200.json`, `results/*distill*`;
+  - `../src/quant_sweep*.{sh,py}` — logs `7x_*`, `results/quant_sweep.json`, which holds the fp16/int8/int4 comparison with McNemar tests;
+  - `configs/soup_distill_mps.yaml`;
+  - `logs/62_train_distill_swapping_bs4.log` — the batch-4 run, stopped because it was swapping.
+- v3 (sampled self-distillation) and learned 4-bit:
+  - `../src/rft_data.py` — writes `data/train_rft.jsonl`;
+  - `../src/rft_pipeline.sh` — logs `9x_*`;
+  - `../src/quant_v3.sh` (logs `8x_*`) — DWQ, AWQ and dynamic quantization;
+  - `configs/soup_rft_mps.yaml`.
+- Full GSM8K test set (1,319 problems), the numbers used in the report:
+  - `results/full_test_eval.json` (base, v1, v2 and its 4-bit variants);
+  - `results/full_test_eval_v3.json`;
+  - both hold per-problem correctness and McNemar tests;
+  - `../src/summarize_eval.py` prints them.
+- Interrupted runs kept on purpose:
+  - `86_*_reboot1.log` — the host rebooted mid-run, and the evaluation resumed from its per-model checkpoint;
+  - the DWQ group-64 logs show the loss going to NaN.
+- `../soup_take_home.ipynb` — the Colab T4 version of the same pipeline (not executed).
+- `configs/` — Soup training config, memory estimate (`mem.json`), data doctor output.
+
+Home-directory prefixes in logs were replaced with `~`; nothing else was edited.

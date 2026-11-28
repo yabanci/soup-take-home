@@ -1,0 +1,12 @@
+{
+ "total": 1500,
+ "truncated": 6,
+ "wrong": 240,
+ "kept_formatted": 882,
+ "kept_reformatted": 372,
+ "kept": 1254,
+ "keep_rate": 0.836,
+ "generation_seconds": 524.8319141864777,
+ "teacher": "Qwen/Qwen2.5-1.5B-Instruct",
+ "max_tokens": 512
+}

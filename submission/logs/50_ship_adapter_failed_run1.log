@@ -1,0 +1,3 @@
+[2026-11-26T19:22:00] $ timeout 1200 ../.venv312/bin/soup ship --base Qwen/Qwen2.5-1.5B-Instruct --adapter ./output --task-eval data/ship_tasks.jsonl --output results/ship_adapter.json
+[2026-11-26T19:22:00] /bin/bash: timeout: command not found
+[2026-11-26T19:22:00] exit_code=127

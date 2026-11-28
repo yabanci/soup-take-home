@@ -1,0 +1,459 @@
+[2026-11-26T19:20:34] ╭──────────────────────────────── Run Details ─────────────────────────────────╮
+[2026-11-26T19:20:34] │ Run ID:     run_20261126_235846_6d43f098                                     │
+[2026-11-26T19:20:34] │ Name:       -                                                                │
+[2026-11-26T19:20:34] │ Status:     completed                                                        │
+[2026-11-26T19:20:34] │ Date:       2026-11-26 23:58:46                                              │
+[2026-11-26T19:20:34] │                                                                              │
+[2026-11-26T19:20:34] │ Model:      Qwen/Qwen2.5-1.5B-Instruct                                       │
+[2026-11-26T19:20:34] │ Task:       sft                                                              │
+[2026-11-26T19:20:34] │ Device:     Apple Silicon (MPS) (mps)                                        │
+[2026-11-26T19:20:34] │ GPU Memory: shared (Apple Silicon)                                           │
+[2026-11-26T19:20:34] │                                                                              │
+[2026-11-26T19:20:34] │ Loss:       0.7563 -> 0.3933                                                 │
+[2026-11-26T19:20:34] │ Steps:      90                                                               │
+[2026-11-26T19:20:34] │ Duration:   20m                                                              │
+[2026-11-26T19:20:34] │ Cost:       —                                                                │
+[2026-11-26T19:20:34] │ Output:     output                                                           │
+[2026-11-26T19:20:34] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:34] ╭─────────────────────────────────── Config ───────────────────────────────────╮
+[2026-11-26T19:20:34] │ {                                                                            │
+[2026-11-26T19:20:34] │   "base": "Qwen/Qwen2.5-1.5B-Instruct",                                      │
+[2026-11-26T19:20:34] │   "task": "sft",                                                             │
+[2026-11-26T19:20:34] │   "modality": "text",                                                        │
+[2026-11-26T19:20:34] │   "backend": "transformers",                                                 │
+[2026-11-26T19:20:34] │   "data": {                                                                  │
+[2026-11-26T19:20:34] │     "train": "./data/train.jsonl",                                           │
+[2026-11-26T19:20:34] │     "format": "chatml",                                                      │
+[2026-11-26T19:20:34] │     "val_split": 0.05,                                                       │
+[2026-11-26T19:20:34] │     "max_length": 512,                                                       │
+[2026-11-26T19:20:34] │     "image_dir": null,                                                       │
+[2026-11-26T19:20:34] │     "audio_dir": null,                                                       │
+[2026-11-26T19:20:34] │     "train_on_responses_only": true,                                         │
+[2026-11-26T19:20:34] │     "train_on_messages_with_train_field": false,                             │
+[2026-11-26T19:20:34] │     "chat_template": null,                                                   │
+[2026-11-26T19:20:34] │     "raft_shuffle_seed": null,                                               │
+[2026-11-26T19:20:34] │     "raft_epoch_shuffle": false,                                             │
+[2026-11-26T19:20:34] │     "replay": null,                                                          │
+[2026-11-26T19:20:34] │     "replay_ratio": 0.1,                                                     │
+[2026-11-26T19:20:34] │     "replay_seed": null,                                                     │
+[2026-11-26T19:20:34] │     "video_dir": null,                                                       │
+[2026-11-26T19:20:34] │     "tokenized_path": null,                                                  │
+[2026-11-26T19:20:34] │     "streaming": false,                                                      │
+[2026-11-26T19:20:34] │     "buffer_size": null,                                                     │
+[2026-11-26T19:20:34] │     "shards": null,                                                          │
+[2026-11-26T19:20:34] │     "interleave": null,                                                      │
+[2026-11-26T19:20:34] │     "mask_history": false,                                                   │
+[2026-11-26T19:20:34] │     "train_on_prompt": false,                                                │
+[2026-11-26T19:20:34] │     "eval_on_each_dataset": false,                                           │
+[2026-11-26T19:20:34] │     "split_thinking": false,                                                 │
+[2026-11-26T19:20:34] │     "image_min_pixels": null,                                                │
+[2026-11-26T19:20:34] │     "image_max_pixels": null,                                                │
+[2026-11-26T19:20:34] │     "image_resize_algorithm": null,                                          │
+[2026-11-26T19:20:34] │     "video_fps": null,                                                       │
+[2026-11-26T19:20:34] │     "video_maxlen": null,                                                    │
+[2026-11-26T19:20:34] │     "add_new_tokens": null,                                                  │
+[2026-11-26T19:20:34] │     "new_special_tokens": null,                                              │
+[2026-11-26T19:20:34] │     "resize_vocab": false,                                                   │
+[2026-11-26T19:20:34] │     "extend_conversation": false,                                            │
+[2026-11-26T19:20:34] │     "skip_prepare_dataset": false,                                           │
+[2026-11-26T19:20:34] │     "remove_unused_columns": true,                                           │
+[2026-11-26T19:20:34] │     "prompt_strategy": null,                                                 │
+[2026-11-26T19:20:34] │     "forget_set": null,                                                      │
+[2026-11-26T19:20:34] │     "retain_set": null                                                       │
+[2026-11-26T19:20:34] │   },                                                                         │
+[2026-11-26T19:20:34] │   "training": {                                                              │
+[2026-11-26T19:20:34] │     "epochs": 1,                                                             │
+[2026-11-26T19:20:34] │     "lr": 0.0002,                                                            │
+[2026-11-26T19:20:34] │     "batch_size": 4,                                                         │
+[2026-11-26T19:20:34] │     "auto_batch_size_strategy": "auto",                                      │
+[2026-11-26T19:20:34] │     "gradient_accumulation_steps": 4,                                        │
+[2026-11-26T19:20:34] │     "warmup_ratio": 0.05,                                                    │
+[2026-11-26T19:20:34] │     "weight_decay": 0.01,                                                    │
+[2026-11-26T19:20:34] │     "max_grad_norm": 1.0,                                                    │
+[2026-11-26T19:20:34] │     "lora": {                                                                │
+[2026-11-26T19:20:34] │       "r": 16,                                                               │
+[2026-11-26T19:20:34] │       "alpha": 32,                                                           │
+[2026-11-26T19:20:34] │       "dropout": 0.05,                                                       │
+[2026-11-26T19:20:34] │ ...                                                                          │
+[2026-11-26T19:20:34] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:34] 
+[2026-11-26T19:20:34] Error: AttributeError: module 'plotext' has no attribute 'clear_figure'
+[2026-11-26T19:20:34] Run with --verbose for the full traceback.
+{'runs': 1, 'metrics': 46, 'eval_results': 0, 'checkpoint_quality': 0, 'forgetting_eval': 0}
+[2026-11-26T19:20:35] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-26T19:20:35] │ Adapter: output                                                              │
+[2026-11-26T19:20:35] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-26T19:20:35] │ Output:  merged                                                              │
+[2026-11-26T19:20:35] │ Dtype:   float16                                                             │
+[2026-11-26T19:20:35] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:37] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-26T19:20:41] Loading LoRA adapter: output...
+[2026-11-26T19:20:41] Merging weights...
+[2026-11-26T19:20:41] Saving merged model to merged...
+[2026-11-26T19:20:42] Saving tokenizer...
+[2026-11-26T19:20:42] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-26T19:20:42] │ Output: merged                                                               │
+[2026-11-26T19:20:42] │ Size:   2.9 GB                                                               │
+[2026-11-26T19:20:42] │                                                                              │
+[2026-11-26T19:20:42] │ Next steps:                                                                  │
+[2026-11-26T19:20:42] │   soup chat --model merged                                                   │
+[2026-11-26T19:20:42] │   soup push --model merged --repo user/model                                 │
+[2026-11-26T19:20:42] │   soup export --model merged --format gguf                                   │
+[2026-11-26T19:20:42] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:43] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-26T19:20:43] │ Adapter: output                                                              │
+[2026-11-26T19:20:43] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-26T19:20:43] │ Output:  merged-4bit-soup                                                    │
+[2026-11-26T19:20:43] │ Dtype:   float16                                                             │
+[2026-11-26T19:20:43] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:44] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-26T19:20:46] Loading LoRA adapter: output...
+[2026-11-26T19:20:46] Merging weights...
+[2026-11-26T19:20:47] Staging fp16 merge in .soup_4bit_merge_5bu75cc5...
+[2026-11-26T19:20:47] Re-loading + saving BNB-4bit merge (4bit) to merged-4bit-soup...
+[2026-11-26T19:20:52] The tokenizer you are loading from '~/Projects/learn/soup-ai-engineer-task/work/.soup_4bit_merge_5bu75cc5' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:20:52] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-26T19:20:52] │ Output: merged-4bit-soup                                                     │
+[2026-11-26T19:20:52] │ Size:   1.1 GB                                                               │
+[2026-11-26T19:20:52] │                                                                              │
+[2026-11-26T19:20:52] │ Next steps:                                                                  │
+[2026-11-26T19:20:52] │   soup chat --model merged-4bit-soup                                         │
+[2026-11-26T19:20:52] │   soup push --model merged-4bit-soup --repo user/model                       │
+[2026-11-26T19:20:52] │   soup export --model merged-4bit-soup --format gguf                         │
+[2026-11-26T19:20:52] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:54] The tokenizer you are loading from 'merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:20:54] [INFO] Loading
+[2026-11-26T19:20:54] [INFO] Quantizing
+[2026-11-26T19:20:54] [INFO] Quantized model with 4.501 bits per weight.
+[2026-11-26T19:20:55] base_q4:
+[2026-11-26T19:20:55] total 1719000
+[2026-11-26T19:20:55] drwxr-xr-x  10 user  staff        320 Nov 12 14:42 .
+[2026-11-26T19:20:55] drwxr-xr-x  23 user  staff        736 Nov 27 00:20 ..
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       2507 Nov 12 14:42 chat_template.jinja
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        948 Nov 12 14:42 config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        242 Nov 12 14:42 generation_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff  868629082 Nov 12 14:42 model.safetensors
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      51609 Nov 12 14:42 model.safetensors.index.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        231 Nov 12 14:42 README.md
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        729 Nov 12 14:42 tokenizer_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff   11421892 Nov 12 14:42 tokenizer.json
+[2026-11-26T19:20:55] 
+[2026-11-26T19:20:55] merged:
+[2026-11-26T19:20:55] total 6061280
+[2026-11-26T19:20:55] drwxr-xr-x  12 user  staff         384 Nov 27 00:20 .
+[2026-11-26T19:20:55] drwxr-xr-x  23 user  staff         736 Nov 27 00:20 ..
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff         605 Nov 27 00:20 added_tokens.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        2507 Nov 27 00:20 chat_template.jinja
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        1315 Nov 27 00:20 config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff         242 Nov 27 00:20 generation_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff     1671853 Nov 27 00:20 merges.txt
+[2026-11-26T19:20:55] -rw-------   1 user  staff  3087466808 Nov 27 00:20 model.safetensors
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff         613 Nov 27 00:20 special_tokens_map.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        4686 Nov 27 00:20 tokenizer_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff    11421896 Nov 27 00:20 tokenizer.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff     2776833 Nov 27 00:20 vocab.json
+[2026-11-26T19:20:55] 
+[2026-11-26T19:20:55] merged-q4:
+[2026-11-26T19:20:55] total 1727720
+[2026-11-26T19:20:55] drwxr-xr-x  14 user  staff        448 Nov 27 00:20 .
+[2026-11-26T19:20:55] drwxr-xr-x  23 user  staff        736 Nov 27 00:20 ..
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        605 Nov 27 00:20 added_tokens.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       2507 Nov 27 00:20 chat_template.jinja
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       1721 Nov 27 00:20 config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        242 Nov 27 00:20 generation_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff    1671853 Nov 27 00:20 merges.txt
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff  868628547 Nov 27 00:20 model.safetensors
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      51609 Nov 27 00:20 model.safetensors.index.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff         81 Nov 27 00:20 README.md
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        613 Nov 27 00:20 special_tokens_map.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       4722 Nov 27 00:20 tokenizer_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff   11421896 Nov 27 00:20 tokenizer.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff    2776833 Nov 27 00:20 vocab.json
+[2026-11-26T19:20:55] 
+[2026-11-26T19:20:55] output:
+[2026-11-26T19:20:55] total 175440
+[2026-11-26T19:20:55] drwxr-xr-x  16 user  staff       512 Nov 27 00:20 .
+[2026-11-26T19:20:55] drwxr-xr-x  23 user  staff       736 Nov 27 00:20 ..
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      1182 Nov 27 00:20 adapter_config.json
+[2026-11-26T19:20:55] -rw-------   1 user  staff  73911112 Nov 27 00:20 adapter_model.safetensors
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       605 Nov 27 00:20 added_tokens.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      2507 Nov 27 00:20 chat_template.jinja
+[2026-11-26T19:20:55] drwxr-xr-x  17 user  staff       544 Nov 27 00:06 checkpoint-30
+[2026-11-26T19:20:55] drwxr-xr-x  17 user  staff       544 Nov 27 00:13 checkpoint-60
+[2026-11-26T19:20:55] drwxr-xr-x  17 user  staff       544 Nov 27 00:20 checkpoint-90
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff   1671853 Nov 27 00:20 merges.txt
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      1514 Nov 27 00:20 README.md
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       613 Nov 27 00:20 special_tokens_map.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      4686 Nov 27 00:20 tokenizer_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff  11421896 Nov 27 00:20 tokenizer.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      6161 Nov 27 00:20 training_args.bin
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff   2776833 Nov 27 00:20 vocab.json
+[2026-11-26T19:20:55] 766M	output
+[2026-11-26T19:20:55] 2.9G	merged
+[2026-11-26T19:20:55] 844M	merged-q4
+[2026-11-26T19:20:55] 839M	base_q4
+[2026-11-26T19:20:55] {
+[2026-11-26T19:20:55]     "architectures": [
+[2026-11-26T19:20:55]         "Qwen2ForCausalLM"
+[2026-11-26T19:20:55]     ],
+[2026-11-26T19:20:55]     "attention_dropout": 0.0,
+[2026-11-26T19:20:55]     "bos_token_id": 151643,
+[2026-11-26T19:20:55]     "dtype": "float16",
+[2026-11-26T19:20:55]     "eos_token_id": [
+[2026-11-26T19:20:55]         151645,
+[2026-11-26T19:20:55]         151643
+[2026-11-26T19:20:55]     ],
+[2026-11-26T19:20:55]     "hidden_act": "silu",
+[2026-11-26T19:20:55]     "hidden_size": 1536,
+[2026-11-26T19:20:55]     "initializer_range": 0.02,
+[2026-11-26T19:20:55]     "intermediate_size": 8960,
+[2026-11-26T19:20:55]     "layer_types": [
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:59] `torch_dtype` is deprecated! Use `dtype` instead!
+[2026-11-26T19:20:59] {
+[2026-11-26T19:20:59]   "mixed_precision": {
+[2026-11-26T19:20:59]     "cuda": false
+[2026-11-26T19:20:59]   },
+[2026-11-26T19:20:59]   "speed": {
+[2026-11-26T19:20:59]     "cuda": false
+[2026-11-26T19:20:59]   },
+[2026-11-26T19:20:59]   "tokenizer": {
+[2026-11-26T19:20:59]     "eos": [
+[2026-11-26T19:20:59]       "<|im_end|>",
+[2026-11-26T19:20:59]       151645
+[2026-11-26T19:20:59]     ],
+[2026-11-26T19:20:59]     "pad": [
+[2026-11-26T19:20:59]       "<|endoftext|>",
+[2026-11-26T19:20:59]       151643
+[2026-11-26T19:20:59]     ],
+[2026-11-26T19:20:59]     "bos": [
+[2026-11-26T19:20:59]       null,
+[2026-11-26T19:20:59]       null
+[2026-11-26T19:20:59]     ],
+[2026-11-26T19:20:59]     "pad_equals_eos": false,
+[2026-11-26T19:20:59]     "template_injects_default_system_prompt": true,
+[2026-11-26T19:20:59]     "rendered_no_system": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n"
+[2026-11-26T19:20:59]   },
+[2026-11-26T19:20:59]   "soup_preflight_estimate": {
+[2026-11-26T19:20:59]     "weights_gb": 3.0,
+[2026-11-26T19:20:59]     "optimizer_gb": 0.12,
+[2026-11-26T19:20:59]     "gradients_gb": 0.06,
+[2026-11-26T19:20:59]     "activations_gb": 0.317,
+[2026-11-26T19:20:59]     "overhead_gb": 0.65,
+[2026-11-26T19:20:59]     "total_gb": 4.147
+[2026-11-26T19:20:59]   },
+[2026-11-26T19:20:59]   "soup_style_load": {
+[2026-11-26T19:20:59]     "dtype_when_loaded_like_soup_sft": "torch.float32",
+[2026-11-26T19:20:59]     "device": "mps:0",
+[2026-11-26T19:20:59]     "cuda_allocated_gb": null,
+[2026-11-26T19:20:59]     "param_count": 1543714304,
+[2026-11-26T19:20:59]     "tie_word_embeddings": true,
+[2026-11-26T19:20:59]     "config_torch_dtype": "torch.float32"
+[2026-11-26T19:20:59]   }
+[2026-11-26T19:20:59] }
+[2026-11-26T19:21:01] 
+[2026-11-26T19:21:01] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-11-26T19:21:01] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3349.32it/s]
+[2026-11-26T19:21:01] [2026-11-27T00:21:01] weight check: streaming base / adapter / merged tensors
+[2026-11-26T19:21:05] [2026-11-27T00:21:05] weights: {"lora_r": 16, "lora_alpha": 32, "target_modules": ["up_proj", "gate_proj", "down_proj", "o_proj", "q_proj", "k_proj", "v_proj"], "adapter_modules": 196, "adapter_modules_all_zero": 0, "merged_target_tensors_found": 196, "nontarget_tensors_changed": [], "nontarget_tensors_changed_count": 0, "tensors_missing_in_base": [], "elements_changed_by_dtype_cast": 251985, "merged_dtype": "torch.float16", "base_dtype": "torch.bfloat16", "median_rel_delta": 0.005977460648864508, "min_rel_delta": 0.002690784865990281, "max_rel_delta": 0.009270151145756245, "median_expected_rel_delta": 0.005974569590762258, "min_expected_rel_delta": 0.0026849512942135334, "max_expected_rel_delta": 0.009268348105251789, "median_retention": 1.000405728816986, "min_retention": 1.0001630783081055, "max_retention": 1.0021727085113525, "median_cos_actual_expected": 0.9996953308582306, "min_cos_actual_expected": 0.9981785416603088, "max_cos_actual_expected": 1.0009629726409912, "median_frac_update_lost": 0.0378643274307251, "min_frac_update_lost": 0.0243810024112463, "max_frac_update_lost": 0.09141054004430771}
+[2026-11-26T19:21:05] [2026-11-27T00:21:05] quant check: dequantizing saved MLX 4-bit weights vs merged and base
+[2026-11-26T19:21:14] [2026-11-27T00:21:14] quant: {"quantizer": "mlx affine int4, group 64", "linear4bit_tensors": 196, "unquantized_2d_weights": [], "quantized_but_untouched_by_lora": ["model.embed_tokens.weight"], "closer_to_merged_than_base": 196, "median_quant_noise_rel": 0.09427227452397346, "min_quant_noise_rel": 0.09138085693120956, "median_signal_rel": 0.005977594293653965, "min_signal_rel": 0.002691323170438409, "median_signal_survival_cos": 0.14681030064821243, "min_signal_survival_cos": 0.0966278463602066, "median_signal_survival_norm_ratio": 6.7898852825164795, "min_signal_survival_norm_ratio": 5.480597019195557, "median_frac_codes_changed_vs_quantized_base": 0.13511352986097336, "min_frac_codes_changed_vs_quantized_base": 0.06308768689632416, "median_signal_to_quant_noise": 0.06318809017244181}
+[2026-11-26T19:21:15] The tokenizer you are loading from 'merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:15] The tokenizer you are loading from 'merged-q4' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:15] Traceback (most recent call last):
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/work/src/verify_mlx.py", line 217, in <module>
+[2026-11-26T19:21:15]     sys.exit(main())
+[2026-11-26T19:21:15]              ^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/work/src/verify_mlx.py", line 204, in main
+[2026-11-26T19:21:15]     models[name], loaded_tok = load(path)
+[2026-11-26T19:21:15]                                ^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/utils.py", line 699, in load
+[2026-11-26T19:21:15]     tokenizer = load_tokenizer(
+[2026-11-26T19:21:15]                 ^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/utils.py", line 630, in load_tokenizer
+[2026-11-26T19:21:15]     return _load_tokenizer(
+[2026-11-26T19:21:15]            ^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/tokenizer_utils.py", line 719, in load
+[2026-11-26T19:21:15]     tokenizer = AutoTokenizer.from_pretrained(
+[2026-11-26T19:21:15]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 1156, in from_pretrained
+[2026-11-26T19:21:15]     return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+[2026-11-26T19:21:15]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2113, in from_pretrained
+[2026-11-26T19:21:15]     return cls._from_pretrained(
+[2026-11-26T19:21:15]            ^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2359, in _from_pretrained
+[2026-11-26T19:21:15]     tokenizer = cls(*init_inputs, **init_kwargs)
+[2026-11-26T19:21:15]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/models/qwen2/tokenization_qwen2_fast.py", line 120, in __init__
+[2026-11-26T19:21:15]     super().__init__(
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_fast.py", line 178, in __init__
+[2026-11-26T19:21:15]     super().__init__(**kwargs)
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1472, in __init__
+[2026-11-26T19:21:15]     self._set_model_specific_special_tokens(special_tokens=self.extra_special_tokens)
+[2026-11-26T19:21:15]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1210, in _set_model_specific_special_tokens
+[2026-11-26T19:21:15]     self.SPECIAL_TOKENS_ATTRIBUTES = self.SPECIAL_TOKENS_ATTRIBUTES + list(special_tokens.keys())
+[2026-11-26T19:21:15]                                                                            ^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:15] AttributeError: 'list' object has no attribute 'keys'
+[2026-11-26T19:21:17] {"lora_B_tensors": 196, "median_trained_B_norm": 0.22710272669792175}
+[2026-11-26T19:21:18] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-26T19:21:18] │ Adapter: ctrl_zero                                                           │
+[2026-11-26T19:21:18] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-26T19:21:18] │ Output:  merged_ctrl_zero                                                    │
+[2026-11-26T19:21:18] │ Dtype:   float16                                                             │
+[2026-11-26T19:21:18] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:21:19] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-26T19:21:21] Loading LoRA adapter: ctrl_zero...
+[2026-11-26T19:21:21] Merging weights...
+[2026-11-26T19:21:22] Saving merged model to merged_ctrl_zero...
+[2026-11-26T19:21:22] Saving tokenizer...
+[2026-11-26T19:21:22] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-26T19:21:22] │ Output: merged_ctrl_zero                                                     │
+[2026-11-26T19:21:22] │ Size:   2.9 GB                                                               │
+[2026-11-26T19:21:22] │                                                                              │
+[2026-11-26T19:21:22] │ Next steps:                                                                  │
+[2026-11-26T19:21:22] │   soup chat --model merged_ctrl_zero                                         │
+[2026-11-26T19:21:22] │   soup push --model merged_ctrl_zero --repo user/model                       │
+[2026-11-26T19:21:22] │   soup export --model merged_ctrl_zero --format gguf                         │
+[2026-11-26T19:21:22] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:21:24] The tokenizer you are loading from 'merged_ctrl_zero' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:24] [INFO] Loading
+[2026-11-26T19:21:24] [INFO] Quantizing
+[2026-11-26T19:21:24] [INFO] Quantized model with 4.501 bits per weight.
+[2026-11-26T19:21:26] 
+[2026-11-26T19:21:26] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-11-26T19:21:26] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3737.76it/s]
+[2026-11-26T19:21:26] [2026-11-27T00:21:26] weight check: streaming base / adapter / merged tensors
+[2026-11-26T19:21:30] [2026-11-27T00:21:30] weights: {"lora_r": 16, "lora_alpha": 32, "target_modules": ["up_proj", "gate_proj", "down_proj", "o_proj", "q_proj", "k_proj", "v_proj"], "adapter_modules": 196, "adapter_modules_all_zero": 196, "merged_target_tensors_found": 196, "nontarget_tensors_changed": [], "nontarget_tensors_changed_count": 0, "tensors_missing_in_base": [], "elements_changed_by_dtype_cast": 251985, "merged_dtype": "torch.float16", "base_dtype": "torch.bfloat16", "median_rel_delta": 0.0, "min_rel_delta": 0.0, "max_rel_delta": 0.0, "median_expected_rel_delta": 0.0, "min_expected_rel_delta": 0.0, "max_expected_rel_delta": 0.0, "median_retention": 0.0, "min_retention": 0.0, "max_retention": 0.0, "median_cos_actual_expected": 0.0, "min_cos_actual_expected": 0.0, "max_cos_actual_expected": 0.0, "median_frac_update_lost": 0.0, "min_frac_update_lost": 0.0, "max_frac_update_lost": 0.0}
+[2026-11-26T19:21:30] [2026-11-27T00:21:30] quant check: dequantizing saved MLX 4-bit weights vs merged and base
+[2026-11-26T19:21:35] [2026-11-27T00:21:35] quant: {"quantizer": "mlx affine int4, group 64", "linear4bit_tensors": 0, "unquantized_2d_weights": [], "quantized_but_untouched_by_lora": ["model.layers.9.self_attn.v_proj.weight", "model.layers.9.self_attn.o_proj.weight", "model.layers.9.self_attn.k_proj.weight", "model.layers.9.mlp.gate_proj.weight", "model.layers.8.self_attn.o_proj.weight", "model.layers.8.self_attn.q_proj.weight", "model.layers.8.mlp.gate_proj.weight", "model.layers.7.self_attn.o_proj.weight", "model.layers.6.self_attn.o_proj.weight", "model.layers.6.self_attn.k_proj.weight", "model.layers.6.mlp.gate_proj.weight", "model.layers.6.mlp.down_proj.weight", "model.layers.8.self_attn.v_proj.weight", "model.layers.5.mlp.up_proj.weight", "model.layers.4.self_attn.k_proj.weight", "model.layers.4.mlp.up_proj.weight", "model.layers.5.self_attn.k_proj.weight", "model.layers.4.mlp.gate_proj.weight", "model.layers.4.mlp.down_proj.weight", "model.layers.5.mlp.gate_proj.weight", "model.layers.3.self_attn.v_proj.weight", "model.layers.3.self_attn.q_proj.weight", "model.layers.3.self_attn.o_proj.weight", "model.layers.3.mlp.up_proj.weight", "model.layers.3.mlp.down_proj.weight", "model.layers.27.self_attn.v_proj.weight", "model.layers.27.self_attn.o_proj.weight", "model.layers.27.self_attn.k_proj.weight", "model.layers.27.mlp.down_proj.weight", "model.layers.9.mlp.down_proj.weight", "model.layers.26.self_attn.q_proj.weight", "model.layers.26.mlp.gate_proj.weight", "model.layers.26.mlp.down_proj.weight", "model.layers.7.mlp.down_proj.weight", "model.layers.25.self_attn.q_proj.weight", "model.layers.25.self_attn.o_proj.weight", "model.layers.26.self_attn.o_proj.weight", "model.layers.24.self_attn.v_proj.weight", "model.layers.24.self_attn.q_proj.weight", "model.layers.24.self_attn.o_proj.weight", "model.layers.24.self_attn.k_proj.weight", "model.layers.24.mlp.gate_proj.weight", "model.layers.24.mlp.down_proj.weight", "model.layers.23.self_attn.o_proj.weight", "model.layers.23.self_attn.k_proj.weight", "model.layers.23.mlp.up_proj.weight", "model.layers.3.self_attn.k_proj.weight", "model.layers.23.mlp.gate_proj.weight", "model.layers.23.mlp.down_proj.weight", "model.layers.8.self_attn.k_proj.weight", "model.layers.22.self_attn.v_proj.weight", "model.layers.22.self_attn.q_proj.weight", "model.layers.22.self_attn.o_proj.weight", "model.layers.22.self_attn.k_proj.weight", "model.layers.26.self_attn.v_proj.weight", "model.layers.23.self_attn.q_proj.weight", "model.layers.22.mlp.gate_proj.weight", "model.layers.21.self_attn.q_proj.weight", "model.layers.21.self_attn.k_proj.weight", "model.layers.20.self_attn.v_proj.weight", "model.layers.20.self_attn.o_proj.weight", "model.layers.4.self_attn.o_proj.weight", "model.layers.2.self_attn.o_proj.weight", "model.layers.14.mlp.gate_proj.weight", "model.layers.2.mlp.up_proj.weight", "model.layers.7.mlp.gate_proj.weight", "model.layers.2.mlp.down_proj.weight", "model.layers.7.self_attn.k_proj.weight", "model.layers.23.self_attn.v_proj.weight", "model.layers.19.self_attn.q_proj.weight", "model.layers.15.mlp.up_proj.weight", "model.layers.22.mlp.down_proj.weight", "model.layers.19.self_attn.o_proj.weight", "model.layers.2.self_attn.q_proj.weight", "model.layers.19.mlp.up_proj.weight", "model.layers.7.self_attn.v_proj.weight", "model.layers.20.mlp.gate_proj.weight", "model.layers.19.mlp.gate_proj.weight", "model.layers.19.mlp.down_proj.weight", "model.layers.13.self_attn.q_proj.weight", "model.layers.18.self_attn.v_proj.weight", "model.layers.18.self_attn.o_proj.weight", "model.layers.18.self_attn.q_proj.weight", "model.layers.18.self_attn.k_proj.weight", "model.layers.5.self_attn.q_proj.weight", "model.layers.18.mlp.up_proj.weight", "model.layers.18.mlp.down_proj.weight", "model.layers.1.self_attn.o_proj.weight", "model.layers.3.mlp.gate_proj.weight", "model.layers.17.self_attn.q_proj.weight", "model.layers.17.self_attn.o_proj.weight", "model.layers.6.self_attn.q_proj.weight", "model.layers.17.self_attn.k_proj.weight", "model.layers.13.self_attn.k_
+[2026-11-26T19:21:36] The tokenizer you are loading from 'merged_ctrl_zero' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:37] The tokenizer you are loading from 'merged_ctrl_zero-q4' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:37] Traceback (most recent call last):
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/work/src/verify_mlx.py", line 217, in <module>
+[2026-11-26T19:21:37]     sys.exit(main())
+[2026-11-26T19:21:37]              ^^^^^^
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/work/src/verify_mlx.py", line 204, in main
+[2026-11-26T19:21:37]     models[name], loaded_tok = load(path)
+[2026-11-26T19:21:37]                                ^^^^^^^^^^
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/utils.py", line 699, in load
+[2026-11-26T19:21:37]     tokenizer = load_tokenizer(
+[2026-11-26T19:21:37]                 ^^^^^^^^^^^^^^^
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/utils.py", line 630, in load_tokenizer
+[2026-11-26T19:21:37]     return _load_tokenizer(
+[2026-11-26T19:21:37]            ^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/tokenizer_utils.py", line 719, in load
+[2026-11-26T19:21:37]     tokenizer = AutoTokenizer.from_pretrained(
+[2026-11-26T19:21:37]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 1156, in from_pretrained
+[2026-11-26T19:21:37]     return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+[2026-11-26T19:21:37]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2113, in from_pretrained
+[2026-11-26T19:21:37]     return cls._from_pretrained(
+[2026-11-26T19:21:37]            ^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2359, in _from_pretrained
+[2026-11-26T19:21:37]     tokenizer = cls(*init_inputs, **init_kwargs)
+[2026-11-26T19:21:37]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/models/qwen2/tokenization_qwen2_fast.py", line 120, in __init__
+[2026-11-26T19:21:37]     super().__init__(
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_fast.py", line 178, in __init__
+[2026-11-26T19:21:37]     super().__init__(**kwargs)
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1472, in __init__
+[2026-11-26T19:21:37]     self._set_model_specific_special_tokens(special_tokens=self.extra_special_tokens)
+[2026-11-26T19:21:37]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1210, in _set_model_specific_special_tokens
+[2026-11-26T19:21:37]     self.SPECIAL_TOKENS_ATTRIBUTES = self.SPECIAL_TOKENS_ATTRIBUTES + list(special_tokens.keys())
+[2026-11-26T19:21:37]                                                                            ^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:21:37] AttributeError: 'list' object has no attribute 'keys'
+[2026-11-26T19:21:38] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-26T19:21:38] │ Adapter: ctrl_noise                                                          │
+[2026-11-26T19:21:38] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-26T19:21:38] │ Output:  merged_ctrl_noise                                                   │
+[2026-11-26T19:21:38] │ Dtype:   float16                                                             │
+[2026-11-26T19:21:38] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:21:40] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-26T19:21:41] Loading LoRA adapter: ctrl_noise...
+[2026-11-26T19:21:41] Merging weights...
+[2026-11-26T19:21:42] Saving merged model to merged_ctrl_noise...
+[2026-11-26T19:21:42] Saving tokenizer...
+[2026-11-26T19:21:42] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-26T19:21:42] │ Output: merged_ctrl_noise                                                    │
+[2026-11-26T19:21:42] │ Size:   2.9 GB                                                               │
+[2026-11-26T19:21:42] │                                                                              │
+[2026-11-26T19:21:42] │ Next steps:                                                                  │
+[2026-11-26T19:21:42] │   soup chat --model merged_ctrl_noise                                        │
+[2026-11-26T19:21:42] │   soup push --model merged_ctrl_noise --repo user/model                      │
+[2026-11-26T19:21:42] │   soup export --model merged_ctrl_noise --format gguf                        │
+[2026-11-26T19:21:42] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:21:44] The tokenizer you are loading from 'merged_ctrl_noise' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:45] [INFO] Loading
+[2026-11-26T19:21:45] [INFO] Quantizing
+[2026-11-26T19:21:45] [INFO] Quantized model with 4.501 bits per weight.
+[2026-11-26T19:21:46] 
+[2026-11-26T19:21:46] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-11-26T19:21:46] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3422.72it/s]
+[2026-11-26T19:21:46] [2026-11-27T00:21:46] weight check: streaming base / adapter / merged tensors
+[2026-11-26T19:21:50] [2026-11-27T00:21:50] weights: {"lora_r": 16, "lora_alpha": 32, "target_modules": ["up_proj", "gate_proj", "down_proj", "o_proj", "q_proj", "k_proj", "v_proj"], "adapter_modules": 196, "adapter_modules_all_zero": 0, "merged_target_tensors_found": 196, "nontarget_tensors_changed": [], "nontarget_tensors_changed_count": 0, "tensors_missing_in_base": [], "elements_changed_by_dtype_cast": 251985, "merged_dtype": "torch.float16", "base_dtype": "torch.bfloat16", "median_rel_delta": 0.00587079138495028, "min_rel_delta": 0.002476310357451439, "max_rel_delta": 0.009326010011136532, "median_expected_rel_delta": 0.005869042128324509, "min_expected_rel_delta": 0.002470270497724414, "max_expected_rel_delta": 0.009324077516794205, "median_retention": 1.0004138946533203, "min_retention": 1.0001355409622192, "max_retention": 1.0024526119232178, "median_cos_actual_expected": 0.999661773443222, "min_cos_actual_expected": 0.9980947375297546, "max_cos_actual_expected": 1.0008940696716309, "median_frac_update_lost": 0.03746202401816845, "min_frac_update_lost": 0.0243555698543787, "max_frac_update_lost": 0.09065108746290207}
+[2026-11-26T19:21:50] [2026-11-27T00:21:50] quant check: dequantizing saved MLX 4-bit weights vs merged and base
+[2026-11-26T19:21:58] [2026-11-27T00:21:58] quant: {"quantizer": "mlx affine int4, group 64", "linear4bit_tensors": 196, "unquantized_2d_weights": [], "quantized_but_untouched_by_lora": ["model.embed_tokens.weight"], "closer_to_merged_than_base": 196, "median_quant_noise_rel": 0.09427827596664429, "min_quant_noise_rel": 0.09138165414333344, "median_signal_rel": 0.00587203074246645, "min_signal_rel": 0.0024768097791820765, "median_signal_survival_cos": 0.14558710902929306, "min_signal_survival_cos": 0.09241483360528946, "median_signal_survival_norm_ratio": 6.869877815246582, "min_signal_survival_norm_ratio": 5.475897789001465, "median_frac_codes_changed_vs_quantized_base": 0.1343441903591156, "min_frac_codes_changed_vs_quantized_base": 0.06093750149011612, "median_signal_to_quant_noise": 0.06219346599374433}
+[2026-11-26T19:21:59] The tokenizer you are loading from 'merged_ctrl_noise' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:21:59] The tokenizer you are loading from 'merged_ctrl_noise-q4' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-26T19:22:00] Traceback (most recent call last):
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/work/src/verify_mlx.py", line 217, in <module>
+[2026-11-26T19:22:00]     sys.exit(main())
+[2026-11-26T19:22:00]              ^^^^^^
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/work/src/verify_mlx.py", line 204, in main
+[2026-11-26T19:22:00]     models[name], loaded_tok = load(path)
+[2026-11-26T19:22:00]                                ^^^^^^^^^^
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/utils.py", line 699, in load
+[2026-11-26T19:22:00]     tokenizer = load_tokenizer(
+[2026-11-26T19:22:00]                 ^^^^^^^^^^^^^^^
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/utils.py", line 630, in load_tokenizer
+[2026-11-26T19:22:00]     return _load_tokenizer(
+[2026-11-26T19:22:00]            ^^^^^^^^^^^^^^^^
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/tokenizer_utils.py", line 719, in load
+[2026-11-26T19:22:00]     tokenizer = AutoTokenizer.from_pretrained(
+[2026-11-26T19:22:00]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 1156, in from_pretrained
+[2026-11-26T19:22:00]     return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+[2026-11-26T19:22:00]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2113, in from_pretrained
+[2026-11-26T19:22:00]     return cls._from_pretrained(
+[2026-11-26T19:22:00]            ^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2359, in _from_pretrained
+[2026-11-26T19:22:00]     tokenizer = cls(*init_inputs, **init_kwargs)
+[2026-11-26T19:22:00]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/models/qwen2/tokenization_qwen2_fast.py", line 120, in __init__
+[2026-11-26T19:22:00]     super().__init__(
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_fast.py", line 178, in __init__
+[2026-11-26T19:22:00]     super().__init__(**kwargs)
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1472, in __init__
+[2026-11-26T19:22:00]     self._set_model_specific_special_tokens(special_tokens=self.extra_special_tokens)
+[2026-11-26T19:22:00]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1210, in _set_model_specific_special_tokens
+[2026-11-26T19:22:00]     self.SPECIAL_TOKENS_ATTRIBUTES = self.SPECIAL_TOKENS_ATTRIBUTES + list(special_tokens.keys())
+[2026-11-26T19:22:00]                                                                            ^^^^^^^^^^^^^^^^^^^
+[2026-11-26T19:22:00] AttributeError: 'list' object has no attribute 'keys'
+[2026-11-26T19:22:00] /bin/bash: timeout: command not found
+POST_TRAIN_DONE

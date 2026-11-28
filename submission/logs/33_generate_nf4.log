@@ -1,0 +1,51 @@
+[2026-11-26T21:24:32] $ ~/Projects/learn/soup-ai-engineer-task/.venv312/bin/python ~/Projects/learn/soup-ai-engineer-task/work/src/verify_nf4_behaviour.py --base Qwen/Qwen2.5-1.5B-Instruct --nf4 ./merged-4bit-soup --eval data/eval.jsonl --n 0 --n-gen 50 --out results/verify_nf4_generation.json
+[2026-11-26T21:24:41] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[2026-11-26T21:59:03] base_nf4: {"n": 50, "format_rate": 0.24, "acc_strict": 0.1, "acc_lastnum": 0.52, "stop_rate": 1.0, "mean_len": 203.68, "seconds": 2068.333881855011}
+[2026-11-26T22:15:43] merged_nf4_soup: {"n": 50, "format_rate": 1.0, "acc_strict": 0.36, "acc_lastnum": 0.36, "stop_rate": 1.0, "mean_len": 94.06, "seconds": 1000.3703019618988}
+[2026-11-26T22:15:43] {
+[2026-11-26T22:15:43]  "args": {
+[2026-11-26T22:15:43]   "base": "Qwen/Qwen2.5-1.5B-Instruct",
+[2026-11-26T22:15:43]   "nf4": "merged-4bit-soup",
+[2026-11-26T22:15:43]   "eval": "data/eval.jsonl",
+[2026-11-26T22:15:43]   "n": "0",
+[2026-11-26T22:15:43]   "n_gen": "50",
+[2026-11-26T22:15:43]   "max_new_tokens": "400",
+[2026-11-26T22:15:43]   "out": "results/verify_nf4_generation.json"
+[2026-11-26T22:15:43]  },
+[2026-11-26T22:15:43]  "generation": {
+[2026-11-26T22:15:43]   "base_nf4": {
+[2026-11-26T22:15:43]    "n": 50,
+[2026-11-26T22:15:43]    "format_rate": 0.24,
+[2026-11-26T22:15:43]    "acc_strict": 0.1,
+[2026-11-26T22:15:43]    "acc_lastnum": 0.52,
+[2026-11-26T22:15:43]    "stop_rate": 1.0,
+[2026-11-26T22:15:43]    "mean_len": 203.68,
+[2026-11-26T22:15:43]    "seconds": 2068.333881855011,
+[2026-11-26T22:15:43]    "samples": [
+[2026-11-26T22:15:43]     "First, let's determine how much money each girl has.\n\n- Carmen has $100.\n- Samantha has $25 more than Carmen, so Samantha has \\( 100 + 25 = \\$125 \\).\n- Daisy has $50 more than Samantha, so Daisy has \\( 125 + 50 = \\$175 \\).\n\nNow, we add up the amounts to find out how much all three girls have together:\n\n\\( 100 (Carmen) + 125 (Samantha) + 175 (Daisy) = \\$400 \\).\n\nTherefore, all three girls have a total of **$400** combined.",
+[2026-11-26T22:15:43]     "First, let's determine how long it takes for the dog to eat the sausages.\n\nThe cat eats sausages at a rate of \\( \\frac{9}{30} = \\frac{3}{10} \\) sausages per minute. The dog eats at a rate that is \\( \\frac{2}{3} \\) of this rate because it takes the dog twice as long as the cat.\n\nSo, the dog\u2019s eating rate is:\n\\[ \\frac{3}{10} \\times \\frac{2}{3} = \\frac{6}{30} = \\frac{1}{5} \\]\n\nThis means the dog eats one sausage every five minutes.\n\nNow, we need to find out how many sausages each animal eats in total over their respective times:\n\nFor the cat:\n- Time taken: 30 minutes.\n- Sausage consumption: \\( 30 \\times \\frac{3}{10} = 9 \\) sausages.\n\nFor the dog:\n- Time taken: \\( \\frac{30}{\\frac{2}{3}} = 45 \\) minutes.\n- Sausage consumption: \\( 45 \\times \\frac{1}{5} = 9 \\) sausages.\n\nBoth animals consume the same number of sausages (9), so they both take the same amount of time to finish them all.\n\nTherefore, the average time the two take to eat the sausages is **30 minutes**. #### 30",
+[2026-11-26T22:15:43]     "First, let's find the average age of the group. The total age of the children is given as 20.\n\nThe average age is calculated by dividing the total age by the number of children:\n\n\\[\n\\text{Average Age} = \\frac{\\text{Total Age}}{\\text{Number of Children}} = \\frac{20}{4} = 5\n\\]\n\nHelene is twice as old as this average age:\n\n\\[\n\\text{Helene's Age} = 2 \\times \\text{Average Age} = 2 \\times 5 = 10\n\\]\n\nNow we know the ages of three children: Akbar (3), Alessandro (4), and Helene (10). We can find the sum of these ages to verify the total age:\n\n\\[\n\\text{Sum of Ages} = 3 + 4 + 10 = 17\n\\]\n\nSince the total age is 20, there must be an error in our calculation or assumptions. Let's re-evaluate the problem.\n\nGiven that the total age is 20 and the average age is 5, it seems there might have been a misunderstanding. Let's correct this and solve again.\n\nIf Helene is twice the average age, then her age should indeed be \\(2 \\times 5 = 10\\).\n\nHowever, if we add up the known ages (Akbar, Alessandro, and Helene) and subtract from the total age, we get:\n\n\\[\n\\text{Sum of Known Ages} = 3 + 4 + 10 = 17\n\\]\n\nThis means the remaining child (Wilfred) would need to be:\n\n\\[\n\\text{Wilfred's Age} = 20 - 17 = 3\n\\]\n\nSo, the age of Wilfred is **3**."
+[2026-11-26T22:15:43]    ]
+[2026-11-26T22:15:43]   },
+[2026-11-26T22:15:43]   "merged_nf4_soup": {
+[2026-11-26T22:15:43]    "n": 50,
+[2026-11-26T22:15:43]    "format_rate": 1.0,
+[2026-11-26T22:15:43]    "acc_strict": 0.36,
+[2026-11-26T22:15:43]    "acc_lastnum": 0.36,
+[2026-11-26T22:15:43]    "stop_rate": 1.0,
+[2026-11-26T22:15:43]    "mean_len": 94.06,
+[2026-11-26T22:15:43]    "seconds": 1000.3703019618988,
+[2026-11-26T22:15:43]    "samples": [
+[2026-11-26T22:15:43]     "Samantha has 25+100=$275.\nDaisy has 50+275=$325.\nAll three girls have 100+275+325=600 dollars.\n#### 600",
+[2026-11-26T22:15:43]     "The dog would take 2/3 * 30 = 20 minutes to eat the same amount of sausages.\nTogether, they would take an average of (30 + 20) / 2 = 25 minutes to eat the sausages.\n#### 25",
+[2026-11-26T22:15:43]     "The sum of the ages of the four children is 20.\nSince there are four children, each child's age must be one-fourth of the total age.\nTherefore, each child's age is 20/4 = 5.\nHelena is twice as old as the average age of the group, so she is 10 years old.\nAlessandro is also 4 years old.\nSo, the sum of the ages of the three remaining children (Akbar, Helena, and Alessandro) is 20 - 5 - 5 - 4 = 6.\nSince Akbar is 3 years old, then Wilfred is 6 - 3 = 3 years old.\n#### 3"
+[2026-11-26T22:15:43]    ]
+[2026-11-26T22:15:43]   },
+[2026-11-26T22:15:43]   "discordant_merged_vs_base": {
+[2026-11-26T22:15:43]    "only_merged_correct": 16,
+[2026-11-26T22:15:43]    "only_base_correct": 3
+[2026-11-26T22:15:43]   }
+[2026-11-26T22:15:43]  },
+[2026-11-26T22:15:43]  "behavior": {}
+[2026-11-26T22:15:43] }
+[2026-11-26T22:15:44] exit_code=0

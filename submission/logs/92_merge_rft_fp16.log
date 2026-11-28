@@ -1,0 +1,22 @@
+[2026-11-27T13:11:23] $ ~/Projects/learn/soup-ai-engineer-task/.venv312/bin/soup merge --adapter ./output_rft --output ./merged_rft --dtype float16
+[2026-11-27T13:11:23] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-27T13:11:23] │ Adapter: output_rft                                                          │
+[2026-11-27T13:11:23] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-27T13:11:23] │ Output:  merged_rft                                                          │
+[2026-11-27T13:11:23] │ Dtype:   float16                                                             │
+[2026-11-27T13:11:23] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-27T13:11:25] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-27T13:11:29] Loading LoRA adapter: output_rft...
+[2026-11-27T13:11:29] Merging weights...
+[2026-11-27T13:11:30] Saving merged model to merged_rft...
+[2026-11-27T13:11:31] Saving tokenizer...
+[2026-11-27T13:11:31] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-27T13:11:31] │ Output: merged_rft                                                           │
+[2026-11-27T13:11:31] │ Size:   2.9 GB                                                               │
+[2026-11-27T13:11:31] │                                                                              │
+[2026-11-27T13:11:31] │ Next steps:                                                                  │
+[2026-11-27T13:11:31] │   soup chat --model merged_rft                                               │
+[2026-11-27T13:11:31] │   soup push --model merged_rft --repo user/model                             │
+[2026-11-27T13:11:31] │   soup export --model merged_rft --format gguf                               │
+[2026-11-27T13:11:31] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-27T13:11:31] exit_code=0

@@ -1,0 +1,109 @@
+[2026-11-26T19:20:55] $ ls -la output merged merged-q4 base_q4; du -sh output merged merged-q4 base_q4; cat merged-q4/config.json | head -40
+[2026-11-26T19:20:55] base_q4:
+[2026-11-26T19:20:55] total 1719000
+[2026-11-26T19:20:55] drwxr-xr-x  10 user  staff        320 Nov 12 14:42 .
+[2026-11-26T19:20:55] drwxr-xr-x  23 user  staff        736 Nov 27 00:20 ..
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       2507 Nov 12 14:42 chat_template.jinja
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        948 Nov 12 14:42 config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        242 Nov 12 14:42 generation_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff  868629082 Nov 12 14:42 model.safetensors
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      51609 Nov 12 14:42 model.safetensors.index.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        231 Nov 12 14:42 README.md
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        729 Nov 12 14:42 tokenizer_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff   11421892 Nov 12 14:42 tokenizer.json
+[2026-11-26T19:20:55] 
+[2026-11-26T19:20:55] merged:
+[2026-11-26T19:20:55] total 6061280
+[2026-11-26T19:20:55] drwxr-xr-x  12 user  staff         384 Nov 27 00:20 .
+[2026-11-26T19:20:55] drwxr-xr-x  23 user  staff         736 Nov 27 00:20 ..
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff         605 Nov 27 00:20 added_tokens.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        2507 Nov 27 00:20 chat_template.jinja
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        1315 Nov 27 00:20 config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff         242 Nov 27 00:20 generation_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff     1671853 Nov 27 00:20 merges.txt
+[2026-11-26T19:20:55] -rw-------   1 user  staff  3087466808 Nov 27 00:20 model.safetensors
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff         613 Nov 27 00:20 special_tokens_map.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        4686 Nov 27 00:20 tokenizer_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff    11421896 Nov 27 00:20 tokenizer.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff     2776833 Nov 27 00:20 vocab.json
+[2026-11-26T19:20:55] 
+[2026-11-26T19:20:55] merged-q4:
+[2026-11-26T19:20:55] total 1727720
+[2026-11-26T19:20:55] drwxr-xr-x  14 user  staff        448 Nov 27 00:20 .
+[2026-11-26T19:20:55] drwxr-xr-x  23 user  staff        736 Nov 27 00:20 ..
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        605 Nov 27 00:20 added_tokens.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       2507 Nov 27 00:20 chat_template.jinja
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       1721 Nov 27 00:20 config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        242 Nov 27 00:20 generation_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff    1671853 Nov 27 00:20 merges.txt
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff  868628547 Nov 27 00:20 model.safetensors
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      51609 Nov 27 00:20 model.safetensors.index.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff         81 Nov 27 00:20 README.md
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff        613 Nov 27 00:20 special_tokens_map.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       4722 Nov 27 00:20 tokenizer_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff   11421896 Nov 27 00:20 tokenizer.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff    2776833 Nov 27 00:20 vocab.json
+[2026-11-26T19:20:55] 
+[2026-11-26T19:20:55] output:
+[2026-11-26T19:20:55] total 175440
+[2026-11-26T19:20:55] drwxr-xr-x  16 user  staff       512 Nov 27 00:20 .
+[2026-11-26T19:20:55] drwxr-xr-x  23 user  staff       736 Nov 27 00:20 ..
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      1182 Nov 27 00:20 adapter_config.json
+[2026-11-26T19:20:55] -rw-------   1 user  staff  73911112 Nov 27 00:20 adapter_model.safetensors
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       605 Nov 27 00:20 added_tokens.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      2507 Nov 27 00:20 chat_template.jinja
+[2026-11-26T19:20:55] drwxr-xr-x  17 user  staff       544 Nov 27 00:06 checkpoint-30
+[2026-11-26T19:20:55] drwxr-xr-x  17 user  staff       544 Nov 27 00:13 checkpoint-60
+[2026-11-26T19:20:55] drwxr-xr-x  17 user  staff       544 Nov 27 00:20 checkpoint-90
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff   1671853 Nov 27 00:20 merges.txt
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      1514 Nov 27 00:20 README.md
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff       613 Nov 27 00:20 special_tokens_map.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      4686 Nov 27 00:20 tokenizer_config.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff  11421896 Nov 27 00:20 tokenizer.json
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff      6161 Nov 27 00:20 training_args.bin
+[2026-11-26T19:20:55] -rw-r--r--   1 user  staff   2776833 Nov 27 00:20 vocab.json
+[2026-11-26T19:20:55] 766M	output
+[2026-11-26T19:20:55] 2.9G	merged
+[2026-11-26T19:20:55] 844M	merged-q4
+[2026-11-26T19:20:55] 839M	base_q4
+[2026-11-26T19:20:55] {
+[2026-11-26T19:20:55]     "architectures": [
+[2026-11-26T19:20:55]         "Qwen2ForCausalLM"
+[2026-11-26T19:20:55]     ],
+[2026-11-26T19:20:55]     "attention_dropout": 0.0,
+[2026-11-26T19:20:55]     "bos_token_id": 151643,
+[2026-11-26T19:20:55]     "dtype": "float16",
+[2026-11-26T19:20:55]     "eos_token_id": [
+[2026-11-26T19:20:55]         151645,
+[2026-11-26T19:20:55]         151643
+[2026-11-26T19:20:55]     ],
+[2026-11-26T19:20:55]     "hidden_act": "silu",
+[2026-11-26T19:20:55]     "hidden_size": 1536,
+[2026-11-26T19:20:55]     "initializer_range": 0.02,
+[2026-11-26T19:20:55]     "intermediate_size": 8960,
+[2026-11-26T19:20:55]     "layer_types": [
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55]         "full_attention",
+[2026-11-26T19:20:55] exit_code=0

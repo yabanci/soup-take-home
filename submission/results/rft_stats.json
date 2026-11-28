@@ -1,0 +1,10 @@
+{
+ "problems": 1500,
+ "rows": 2790,
+ "problems_covered": 1431,
+ "problems_rescued_by_sampling": 177,
+ "problems_with_two": 1359,
+ "samples": 4,
+ "temp": 0.7,
+ "generation_seconds": 2143.7953038215637
+}

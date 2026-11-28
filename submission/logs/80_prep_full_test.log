@@ -1,0 +1,9 @@
+[2026-11-27T09:33:14] $ ~/Projects/learn/soup-ai-engineer-task/.venv312/bin/python ~/Projects/learn/soup-ai-engineer-task/work/src/prep_data.py --out data_full --n-eval 1319
+[2026-11-27T09:33:21] 
+[2026-11-27T09:33:21] Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]
+[2026-11-27T09:33:21] Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 370173.06 examples/s]
+[2026-11-27T09:33:21] 
+[2026-11-27T09:33:21] Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]
+[2026-11-27T09:33:21] Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 571045.31 examples/s]
+[2026-11-27T09:33:21] {"train_rows": 1500, "eval_rows": 1319, "train_eval_exact_overlap": 0, "train_with_calc_annotations": 1478}
+[2026-11-27T09:33:21] exit_code=0

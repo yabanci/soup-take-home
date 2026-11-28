@@ -1,0 +1,5 @@
+[2026-11-26T20:03:48] $ ../.venv312/bin/python src/rescore_verdict.py results/verify_main.json results/verify_ctrl_zero.json results/verify_ctrl_noise.json
+[2026-11-26T20:03:49] results/verify_main.json {"v1": {"merged": "TRAINED", "q4": "CARRIES TRAINING"}, "v2": {"merged": "TRAINED", "q4": "CARRIES TRAINING"}}
+[2026-11-26T20:03:49] results/verify_ctrl_zero.json {"v1": {"merged": "NOT TRAINED", "q4": "DOES NOT CARRY TRAINING"}, "v2": {"merged": "NOT TRAINED", "q4": "DOES NOT CARRY TRAINING"}}
+[2026-11-26T20:03:49] results/verify_ctrl_noise.json {"v1": {"merged": "TRAINED", "q4": "DOES NOT CARRY TRAINING"}, "v2": {"merged": "NOT TRAINED", "q4": "DOES NOT CARRY TRAINING"}}
+[2026-11-26T20:03:49] exit_code=0

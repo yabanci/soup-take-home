@@ -1,0 +1,22 @@
+[2026-11-26T19:21:37] $ ../.venv312/bin/soup merge --adapter ./ctrl_noise --output ./merged_ctrl_noise --dtype float16
+[2026-11-26T19:21:38] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-26T19:21:38] │ Adapter: ctrl_noise                                                          │
+[2026-11-26T19:21:38] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-26T19:21:38] │ Output:  merged_ctrl_noise                                                   │
+[2026-11-26T19:21:38] │ Dtype:   float16                                                             │
+[2026-11-26T19:21:38] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:21:40] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-26T19:21:41] Loading LoRA adapter: ctrl_noise...
+[2026-11-26T19:21:41] Merging weights...
+[2026-11-26T19:21:42] Saving merged model to merged_ctrl_noise...
+[2026-11-26T19:21:42] Saving tokenizer...
+[2026-11-26T19:21:42] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-26T19:21:42] │ Output: merged_ctrl_noise                                                    │
+[2026-11-26T19:21:42] │ Size:   2.9 GB                                                               │
+[2026-11-26T19:21:42] │                                                                              │
+[2026-11-26T19:21:42] │ Next steps:                                                                  │
+[2026-11-26T19:21:42] │   soup chat --model merged_ctrl_noise                                        │
+[2026-11-26T19:21:42] │   soup push --model merged_ctrl_noise --repo user/model                      │
+[2026-11-26T19:21:42] │   soup export --model merged_ctrl_noise --format gguf                        │
+[2026-11-26T19:21:42] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:21:43] exit_code=0

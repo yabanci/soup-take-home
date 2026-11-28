@@ -1,0 +1,36 @@
+[2026-11-27T10:50:37] $ ~/Projects/learn/soup-ai-engineer-task/.venv312/bin/python ~/Projects/learn/soup-ai-engineer-task/work/src/quant_sweep_eval.py --reference base --eval data_full/eval.jsonl --n 1319 --out results/full_test_eval.json --models base=Qwen/Qwen2.5-1.5B-Instruct base_q4g64=./base_q4 v1_fp16=./merged v1_q4g64=./merged-q4 v2_fp16=./merged_distill v2_q8=./merged_distill-q8 v2_q4g64=./merged_distill-q4 v2_dwq_q4g32=./v2-dwq-q4g32 v2_awq_q4g64=./v2-awq-q4g64 v2_dyn_4p5=./v2-dyn-4p5
+[2026-11-27T10:50:42] 
+[2026-11-27T10:50:42] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-11-27T10:50:42] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3881.05it/s]
+[2026-11-27T10:58:30] base: {"path": "Qwen/Qwen2.5-1.5B-Instruct", "format_rate": 0.6360879454131918, "acc_strict": 0.467778620166793, "acc_lastnum": 0.7149355572403336, "mean_len": 202.62774829416225, "seconds": 467.71820878982544, "peak_memory_gb": 4.064231878}
+[2026-11-27T11:03:24] base_q4g64: {"path": "./base_q4", "format_rate": 0.6550416982562547, "acc_strict": 0.45109931766489764, "acc_lastnum": 0.6482183472327521, "mean_len": 201.42380591357087, "seconds": 293.25956892967224, "peak_memory_gb": 1.949576052}
+[2026-11-27T11:03:25] The tokenizer you are loading from 'merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T11:07:53] v1_fp16: {"path": "./merged", "format_rate": 0.9984836997725549, "acc_strict": 0.6065200909780136, "acc_lastnum": 0.6072782410917361, "mean_len": 89.96664139499622, "seconds": 267.9017610549927, "peak_memory_gb": 4.017318364}
+[2026-11-27T11:07:53] The tokenizer you are loading from 'merged-q4' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-11-27T11:10:23] Traceback (most recent call last):
+[2026-11-27T11:10:23]   File "~/Projects/learn/soup-ai-engineer-task/work/src/quant_sweep_eval.py", line 92, in <module>
+[2026-11-27T11:10:23]     main()
+[2026-11-27T11:10:23]   File "~/Projects/learn/soup-ai-engineer-task/work/src/quant_sweep_eval.py", line 82, in main
+[2026-11-27T11:10:23]     results[name] = evaluate(path, rows, args.batch_size, args.max_tokens)
+[2026-11-27T11:10:23]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-27T11:10:23]   File "~/Projects/learn/soup-ai-engineer-task/work/src/quant_sweep_eval.py", line 29, in evaluate
+[2026-11-27T11:10:23]     response = batch_generate(model, tok, prompts[i: i + batch_size], max_tokens=max_tokens, return_token_ids=True)
+[2026-11-27T11:10:23]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-11-27T11:10:23]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/generate.py", line 1995, in batch_generate
+[2026-11-27T11:10:23]     while responses := gen.next_generated():
+[2026-11-27T11:10:23]                        ^^^^^^^^^^^^^^^^^^^^
+[2026-11-27T11:10:23]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+[2026-11-27T11:10:23]     prompt_responses, generation_responses = self._next()
+[2026-11-27T11:10:23]                                              ^^^^^^^^^^^^
+[2026-11-27T11:10:23]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/generate.py", line 1886, in _next
+[2026-11-27T11:10:23]     self._prompt_batch.prompt(prompts)
+[2026-11-27T11:10:23]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/generate.py", line 1229, in prompt
+[2026-11-27T11:10:23]     mx.eval([c.state for c in self.prompt_cache])
+[2026-11-27T11:10:23] RuntimeError: [METAL] Command buffer execution failed: Internal Error (00000001:Internal Error).
+[2026-11-27T11:10:23] Exception ignored in: <function BatchGenerator.__del__ at 0x11ab08fe0>
+[2026-11-27T11:10:23] Traceback (most recent call last):
+[2026-11-27T11:10:23]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/generate.py", line 1606, in __del__
+[2026-11-27T11:10:23]     self.close()
+[2026-11-27T11:10:23]   File "~/Projects/learn/soup-ai-engineer-task/.venv312/lib/python3.12/site-packages/mlx_lm/generate.py", line 1601, in close
+[2026-11-27T11:10:23]     mx.synchronize(self._stream)
+[2026-11-27T11:10:23] RuntimeError: [METAL] Command buffer execution failed: Internal Error (00000001:Internal Error).

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Soup take-home report</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">@page { size: A4; margin: 11mm 12mm; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 8.4pt; line-height: 1.28; color: #111; }
+h1 { font-size: 13pt; margin: 0 0 4pt; }
+h2 { font-size: 10pt; margin: 7pt 0 3pt; border-bottom: 0.6pt solid #999; }
+p, ul, ol { margin: 2pt 0 3pt; }
+ul, ol { padding-left: 14pt; }
+li { margin: 0.5pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 3pt 0; font-size: 7.6pt; }
+th, td { border: 0.5pt solid #bbb; padding: 1.5pt 3pt; vertical-align: top; text-align: left; }
+th { background: #eee; }
+code { font-size: 7.6pt; }
+</style>
+</head>
+<body>
+<h1 id="soup-take-home-ai-engineer-arsen-ozhetov">Soup take-home: AI
+Engineer, Arsen Ozhetov</h1>
+<p><strong>Setup.</strong> Qwen2.5-1.5B-Instruct on GSM8K. All accuracy
+numbers are on the <strong>full GSM8K test set (1,319 problems; 0
+overlap with training)</strong>; <code>#### &lt;n&gt;</code> gives an
+automatic metric. Soup 0.72.4: <code>data doctor</code>,
+<code>train</code> (transformers backend, LoRA r16/α32 on all 7 linear
+layers, lr 2e-4, 1 epoch), <code>merge</code>, <code>ship</code>. Three
+training sets, same recipe:</p>
+<ul>
+<li><strong>v1:</strong> GSM8K reference answers (1,425 rows).</li>
+<li><strong>v2:</strong> the base model’s <em>own</em> correct greedy
+solutions (1,254 of 1,500 problems).</li>
+<li><strong>v3:</strong> v2 plus up to 2 distinct correct solutions per
+problem, sampled at T=0.7 (2,790 rows; 177 problems that greedy decoding
+got wrong were rescued).</li>
+</ul>
+<p><strong>Hardware: not a T4.</strong> I couldn’t get a Colab GPU in
+time. Everything ran on an Apple M-series Mac mini (24 GB unified
+memory, MPS). There is no <code>nvidia-smi</code>; a 1 Hz memory log
+replaces it. The T4 notebook is attached but was not run.
+<strong>4-bit:</strong> Soup’s NF4
+(<code>soup merge --save-format 4bit</code>) plus MLX int4/int8,
+including learned 4-bit methods (DWQ, AWQ).</p>
+<h2 id="memory-budget-vs.-measured">1. Memory budget vs. measured</h2>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 12%" />
+<col style="width: 21%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Soup pre-flight</th>
+<th>My estimate</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1 training, batch 4, ≤431 tokens</td>
+<td>4.15 GB</td>
+<td>9.7 GB typical / 11.0 GB worst</td>
+<td>≈18 GB system delta (5.3 → 23.6 GB, 3 GB swap); 13.4 s/step</td>
+</tr>
+<tr>
+<td>v2 training, batch 4, ≤606 tokens</td>
+<td>not run</td>
+<td>12.7 GB worst (logits scale with tokens)</td>
+<td>24 GB plus 4.7 GB swap: <strong>135 s/step</strong> (thrashing),
+stopped</td>
+</tr>
+<tr>
+<td>v2/v3 training, batch 2 × accumulation 8</td>
+<td>—</td>
+<td>10.1 GB worst</td>
+<td>16.6–17.2 s/step, same effective batch</td>
+</tr>
+<tr>
+<td>fp16 merge / NF4 re-quantize (CPU)</td>
+<td>n/a</td>
+<td>6.2 GB</td>
+<td>5.5 / 5.6 GB RSS</td>
+</tr>
+<tr>
+<td>inference fp16 / int8 / int4 (MLX, batch 32)</td>
+<td>n/a</td>
+<td>3.1 / 1.7 / 0.9 GB weights</td>
+<td>4.1 / 2.7 / 2.0 GB peak</td>
+</tr>
+</tbody>
+</table>
+<p>Most of my estimate is two things. Weights are 6.2 GB because Soup
+loads the model in <strong>fp32</strong> (it passes no
+<code>dtype</code> when quantization is off), while pre-flight assumes 2
+bytes/param. Then the logits: vocab 151,936 × tokens per step, kept as
+fp16 logits, an fp32 upcast, log-softmax and the gradient, which is
+about 3.6 GB at 1.7k tokens. Soup’s activation formula
+(<code>seq·batch·hidden·4</code>) has no layer count and no logits term
+at all. LoRA weights, gradients and AdamW states are only 0.3 GB
+together. Measured runs higher still because the MPS caching allocator
+holds on to freed blocks, and the system number includes the OS. So
+pre-flight is 4–7× low, and my estimate gets the order right but not the
+last GB. v2 hit the consequence directly: longer answers pushed batch 4
+into swap at 135 s/step, and batch 2 × 8 brought it back to 17 s.</p>
+<h2 id="did-the-model-actually-train">2. Did the model actually
+train?</h2>
+<p>Loss fell in every run. That tells you the optimizer fit the training
+tokens and nothing else: not whether the update is real, generalises,
+made it into the merged weights or survives 4 bits. My check
+(<code>verify_mlx.py</code>, plus <code>verify_nf4*.py</code> for Soup’s
+artifact) compares base, merged and 4-bit models against
+<strong>controls built from the trained adapter</strong>:
+<em>zero-B</em> (finished, changed nothing) and <em>norm-matched random
+B</em> (same update size, random direction, the hard case for
+weight-level checks). On v1, n=200:</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 25%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check</th>
+<th>Trained (v1)</th>
+<th>Random-B control</th>
+<th>Zero-B control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>merged − base matches scale·B·A (median cos); tensors outside LoRA
+changed</td>
+<td>0.9997; 0</td>
+<td>0.9997; 0</td>
+<td>no update; 0</td>
+</tr>
+<tr>
+<td>held-out answer NLL, merged − base (95% CI)</td>
+<td><strong>−0.175</strong> [−0.189, −0.161], 200/200 rows better</td>
+<td>−0.004 [−0.006, −0.003]</td>
+<td>−0.000</td>
+</tr>
+<tr>
+<td>q4 − base_q4 (MLX) / Soup NF4 − base NF4</td>
+<td><strong>−0.208</strong> / <strong>−0.152</strong></td>
+<td>−0.002 (CI includes 0) / —</td>
+<td>−0.002 / —</td>
+</tr>
+<tr>
+<td>verdict</td>
+<td>TRAINED; 4-bit CARRIES TRAINING</td>
+<td>NOT TRAINED</td>
+<td>NOT TRAINED</td>
+</tr>
+</tbody>
+</table>
+<p>The random-B control passes every weight check, so weights alone
+can’t tell training from noise. It also fooled my first verdict rule,
+since a 0.004-nat gain on 200 rows has a CI that excludes 0. I added a
+minimum effect of 0.02 nats and kept both verdicts in the JSON. 4-bit
+makes the weight evidence weak: Q(merged) − Q(base) is about 6.5× the
+real update and points along it at cos 0.15 (random would be ~0.001).
+Soup’s NF4 file is bit-identical to my own NF4 quantization. What the
+check misses: anything outside GSM8K, contamination, sampling and
+runtime effects, and, the big one, <strong>NLL is tied to the reference
+style</strong>. v1 improved NLL and got worse. v2 is 0.40 nats
+<em>worse</em> against GSM8K’s terse references and got better, so the
+check calls it “NOT TRAINED”. For v2 and v3 I relied on behaviour
+instead: format 64% → 97–98%, about 400 vs 60 discordant problems.</p>
+<h2 id="silent-failures-exit-code-0-wrong-result">3. Silent failures
+(exit code 0, wrong result)</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 43%" />
+<col style="width: 24%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What went wrong silently</th>
+<th>Evidence</th>
+<th>Caught by Soup?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td><code>val_split</code> removes 5% of rows, which are <strong>never
+scored</strong>: no <code>eval_strategy</code>, no
+<code>eval_loss</code></td>
+<td>trainer_state; <code>sft.py</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Template</td>
+<td>Qwen injects its default system prompt when there is no system turn,
+so training and eval prompts drift apart</td>
+<td>silent_probe</td>
+<td>data doctor: MINOR</td>
+</tr>
+<tr>
+<td>Pre-flight</td>
+<td>4.15 GB predicted vs 18–29 GB real (fp32 load, no logits term, no
+sequence-length scaling)</td>
+<td>§1</td>
+<td>it <em>is</em> the check</td>
+</tr>
+<tr>
+<td>Training</td>
+<td>MLX backend: <code>mlx_sft.py</code> never applies LoRA, and
+<code>--dry-run</code> says “Config valid”. CUDA: <code>bf16=True</code>
+everywhere, which on a T4 is emulated</td>
+<td>wheel source</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>The bf16 → fp16 cast changes 251,985 elements outside the LoRA
+targets; 2–9% of each update is lost to rounding</td>
+<td>verify <code>weights</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Quantize</td>
+<td><code>soup quantize</code> prints a command and exits 0; no file is
+created</td>
+<td><code>24_*.log</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Quantize</td>
+<td>DWQ at group 64: the loss goes to <strong>NaN</strong>, the model is
+saved anyway, exit 0, and it outputs <code>!!!!</code> (0% accuracy, on
+v2 <em>and</em> v3)</td>
+<td><code>82_*</code>, <code>96_*.log</code></td>
+<td>n/a (mlx-lm)</td>
+</tr>
+<tr>
+<td>Quantize</td>
+<td>Dynamic quant at 4.5 bpw = plain 4-bit g64 (zero 5-bit layers; g64
+already costs 4.5 bpw). My configuration, but no warning</td>
+<td>config.json</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Ship gate</td>
+<td>Evaluates base + adapter in fp32, not the shipped artifact; a
+64-token cap gives 0.00 vs 0.00 for every version</td>
+<td><code>50_*</code>, <code>68_*.log</code></td>
+<td>it <em>is</em> the gate</td>
+</tr>
+</tbody>
+</table>
+<h2 id="verdict-ship-v3-dwq-4-bit-not-the-naive-4-bit">4. Verdict: SHIP
+v3 + DWQ 4-bit (not the naive 4-bit)</h2>
+<p>Greedy decoding, n=1,319. The p-value is exact McNemar against the
+fp16 base, on final-number accuracy.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Format</th>
+<th>Strict accuracy</th>
+<th>Final-number accuracy</th>
+<th>p vs base</th>
+<th>Peak memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base fp16 / int4</td>
+<td>64% / 66%</td>
+<td>46.8% / 45.1%</td>
+<td><strong>71.5%</strong> / 64.8%</td>
+<td>— / 3e-7</td>
+<td>4.1 / 1.9 GB</td>
+</tr>
+<tr>
+<td>v1 fp16 / int4 (Soup NF4: 36%, n=50)</td>
+<td>100% / 97%</td>
+<td>60.7% / 50.0%</td>
+<td>60.7% / <strong>50.0%</strong></td>
+<td>2e-13 / 5e-41</td>
+<td></td>
+</tr>
+<tr>
+<td>v2 fp16 / int8</td>
+<td>98% / 97%</td>
+<td>74.0% / 73.4%</td>
+<td><strong>74.1%</strong> / 73.6%</td>
+<td>0.02 (better) / 0.06</td>
+<td>4.1 / 2.7 GB</td>
+</tr>
+<tr>
+<td>v2 int4: plain / AWQ / DWQ g32</td>
+<td>97%</td>
+<td>65.5–67.8%</td>
+<td>66.1% / 66.7% / 68.5%</td>
+<td>6e-5 / 2e-4 / 0.017</td>
+<td>2.0 GB</td>
+</tr>
+<tr>
+<td>v3 fp16 / int8 / plain int4</td>
+<td>97% / 97% / 98%</td>
+<td>71.6% / 72.4% / 65.9%</td>
+<td>71.7% / 72.3% / 66.1%</td>
+<td>0.89 / 0.46 / 5e-5</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>v3 DWQ int4 g32</strong></td>
+<td><strong>97%</strong></td>
+<td><strong>70.1%</strong></td>
+<td><strong>70.5%</strong></td>
+<td><strong>0.45</strong></td>
+<td><strong>2.0 GB</strong></td>
+</tr>
+</tbody>
+</table>
+<p>v1 copied GSM8K’s style. Answers got 2.3× shorter and accuracy
+dropped 10.8 points; its naive 4-bit file lands at 50%. Training on the
+model’s own correct solutions fixed that: v2 beats the base (74.1%, p =
+0.02) and is 27 points ahead on graded accuracy. Naive 4-bit still costs
+5.6–10.7 points on every model. Learned quantization gets some of it
+back. v3 + DWQ 4-bit ends up 1.0 point under the fp16 base (119 vs 132
+discordant, 95% CI ≈ [−3.3, +1.4]) with half the memory, 23 points over
+it on graded accuracy and 5.7 over the base’s own int4. That passes my
+gate (4-bit not significantly below fp16). Caveats:</p>
+<ul>
+<li>I chose among 8 candidate 4-bit artifacts on the test set, then
+<strong>confirmed the choice on 1,000 unused GSM8K train
+problems</strong>. v3 DWQ scored 81.4% vs base 83.4% (p = 0.14), and v3
+fp16 86.6% (p = 0.002, better). Absolute scores there are higher,
+probably because train-split problems appear in Qwen’s pretraining, so
+only the paired gaps carry over.</li>
+<li>“Not significantly worse” isn’t equivalence; the CI still allows
+−3.3 points.</li>
+<li>If memory allows, v2 int8 (73.6%, 2.7 GB) is the higher-quality
+choice.</li>
+</ul>
+<p><strong>Still needed before rollout:</strong> a real safety suite (n
+≥ 200; <code>soup ship</code> saw no regression for v2), and the same
+eval on the CUDA kernel users will actually run.</p>
+<h2 id="what-surprised-me-what-still-concerns-me">What surprised me /
+what still concerns me</h2>
+<p>v1 passed every check I’d built to prove training, by a wide margin,
+and it was worse at math. That one took me a while. NLL rewards sounding
+like the reference, and GSM8K’s references are short, so a model that
+reasons less carefully scores better. Then v2, the model that actually
+got better, failed the same check. I only caught both because I scored
+the final number separately from the format. I also didn’t expect more
+data to hurt: v3 is slightly worse than v2 at fp16 but holds up much
+better under 4-bit, and I can’t fully explain why yet. And two things
+exited 0 with garbage: DWQ saving a NaN model, and my own verdict rule
+passing a random adapter. Concerns: (1) no T4 run, so the emulated-bf16
+path and real <code>nvidia-smi</code> numbers are unverified; (2) Soup
+NF4 numbers are n=50 on a CPU kernel; (3) the teacher filter keeps
+answers whose final number is right, so a few may contain wrong
+reasoning; (4) the confirmation set comes from GSM8K’s train split,
+which is likely contaminated, so a truly new math set would be a
+stronger check.</p>
+<h2 id="how-i-used-ai-tools">How I used AI tools</h2>
+<p>Claude Code did a lot of the hands-on work here. It wrote most of the
+scripts (data prep, the verification and control adapters, the eval and
+quantization pipelines), ran them on my Mac mini and drafted this
+report. The direction was mine. I held v1 back once it turned out
+“trained” but worse, pushed for the self-distillation fix and then for
+learned 4-bit, asked for the confirmation run on unseen problems before
+trusting the 4-bit verdict, and decided to send this late instead of
+half-checked. My rule was that a number didn’t count until it showed up
+in a log or results file. That rule caught the tool’s mistakes: it
+claimed Soup’s 4-bit merge needs CUDA (it runs fine on Apple Silicon),
+its first verdict rule passed a random adapter as “trained”, and its
+“4.5-bit mixed” quant was plain 4-bit. All the logs and results are in
+the repo.</p>
+</body>
+</html>

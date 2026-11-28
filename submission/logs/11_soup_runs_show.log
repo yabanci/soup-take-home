@@ -1,0 +1,83 @@
+[2026-11-26T19:20:34] $ ../.venv312/bin/soup runs show run_20261126_235846_6d43f098
+[2026-11-26T19:20:34] ╭──────────────────────────────── Run Details ─────────────────────────────────╮
+[2026-11-26T19:20:34] │ Run ID:     run_20261126_235846_6d43f098                                     │
+[2026-11-26T19:20:34] │ Name:       -                                                                │
+[2026-11-26T19:20:34] │ Status:     completed                                                        │
+[2026-11-26T19:20:34] │ Date:       2026-11-26 23:58:46                                              │
+[2026-11-26T19:20:34] │                                                                              │
+[2026-11-26T19:20:34] │ Model:      Qwen/Qwen2.5-1.5B-Instruct                                       │
+[2026-11-26T19:20:34] │ Task:       sft                                                              │
+[2026-11-26T19:20:34] │ Device:     Apple Silicon (MPS) (mps)                                        │
+[2026-11-26T19:20:34] │ GPU Memory: shared (Apple Silicon)                                           │
+[2026-11-26T19:20:34] │                                                                              │
+[2026-11-26T19:20:34] │ Loss:       0.7563 -> 0.3933                                                 │
+[2026-11-26T19:20:34] │ Steps:      90                                                               │
+[2026-11-26T19:20:34] │ Duration:   20m                                                              │
+[2026-11-26T19:20:34] │ Cost:       —                                                                │
+[2026-11-26T19:20:34] │ Output:     output                                                           │
+[2026-11-26T19:20:34] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:34] ╭─────────────────────────────────── Config ───────────────────────────────────╮
+[2026-11-26T19:20:34] │ {                                                                            │
+[2026-11-26T19:20:34] │   "base": "Qwen/Qwen2.5-1.5B-Instruct",                                      │
+[2026-11-26T19:20:34] │   "task": "sft",                                                             │
+[2026-11-26T19:20:34] │   "modality": "text",                                                        │
+[2026-11-26T19:20:34] │   "backend": "transformers",                                                 │
+[2026-11-26T19:20:34] │   "data": {                                                                  │
+[2026-11-26T19:20:34] │     "train": "./data/train.jsonl",                                           │
+[2026-11-26T19:20:34] │     "format": "chatml",                                                      │
+[2026-11-26T19:20:34] │     "val_split": 0.05,                                                       │
+[2026-11-26T19:20:34] │     "max_length": 512,                                                       │
+[2026-11-26T19:20:34] │     "image_dir": null,                                                       │
+[2026-11-26T19:20:34] │     "audio_dir": null,                                                       │
+[2026-11-26T19:20:34] │     "train_on_responses_only": true,                                         │
+[2026-11-26T19:20:34] │     "train_on_messages_with_train_field": false,                             │
+[2026-11-26T19:20:34] │     "chat_template": null,                                                   │
+[2026-11-26T19:20:34] │     "raft_shuffle_seed": null,                                               │
+[2026-11-26T19:20:34] │     "raft_epoch_shuffle": false,                                             │
+[2026-11-26T19:20:34] │     "replay": null,                                                          │
+[2026-11-26T19:20:34] │     "replay_ratio": 0.1,                                                     │
+[2026-11-26T19:20:34] │     "replay_seed": null,                                                     │
+[2026-11-26T19:20:34] │     "video_dir": null,                                                       │
+[2026-11-26T19:20:34] │     "tokenized_path": null,                                                  │
+[2026-11-26T19:20:34] │     "streaming": false,                                                      │
+[2026-11-26T19:20:34] │     "buffer_size": null,                                                     │
+[2026-11-26T19:20:34] │     "shards": null,                                                          │
+[2026-11-26T19:20:34] │     "interleave": null,                                                      │
+[2026-11-26T19:20:34] │     "mask_history": false,                                                   │
+[2026-11-26T19:20:34] │     "train_on_prompt": false,                                                │
+[2026-11-26T19:20:34] │     "eval_on_each_dataset": false,                                           │
+[2026-11-26T19:20:34] │     "split_thinking": false,                                                 │
+[2026-11-26T19:20:34] │     "image_min_pixels": null,                                                │
+[2026-11-26T19:20:34] │     "image_max_pixels": null,                                                │
+[2026-11-26T19:20:34] │     "image_resize_algorithm": null,                                          │
+[2026-11-26T19:20:34] │     "video_fps": null,                                                       │
+[2026-11-26T19:20:34] │     "video_maxlen": null,                                                    │
+[2026-11-26T19:20:34] │     "add_new_tokens": null,                                                  │
+[2026-11-26T19:20:34] │     "new_special_tokens": null,                                              │
+[2026-11-26T19:20:34] │     "resize_vocab": false,                                                   │
+[2026-11-26T19:20:34] │     "extend_conversation": false,                                            │
+[2026-11-26T19:20:34] │     "skip_prepare_dataset": false,                                           │
+[2026-11-26T19:20:34] │     "remove_unused_columns": true,                                           │
+[2026-11-26T19:20:34] │     "prompt_strategy": null,                                                 │
+[2026-11-26T19:20:34] │     "forget_set": null,                                                      │
+[2026-11-26T19:20:34] │     "retain_set": null                                                       │
+[2026-11-26T19:20:34] │   },                                                                         │
+[2026-11-26T19:20:34] │   "training": {                                                              │
+[2026-11-26T19:20:34] │     "epochs": 1,                                                             │
+[2026-11-26T19:20:34] │     "lr": 0.0002,                                                            │
+[2026-11-26T19:20:34] │     "batch_size": 4,                                                         │
+[2026-11-26T19:20:34] │     "auto_batch_size_strategy": "auto",                                      │
+[2026-11-26T19:20:34] │     "gradient_accumulation_steps": 4,                                        │
+[2026-11-26T19:20:34] │     "warmup_ratio": 0.05,                                                    │
+[2026-11-26T19:20:34] │     "weight_decay": 0.01,                                                    │
+[2026-11-26T19:20:34] │     "max_grad_norm": 1.0,                                                    │
+[2026-11-26T19:20:34] │     "lora": {                                                                │
+[2026-11-26T19:20:34] │       "r": 16,                                                               │
+[2026-11-26T19:20:34] │       "alpha": 32,                                                           │
+[2026-11-26T19:20:34] │       "dropout": 0.05,                                                       │
+[2026-11-26T19:20:34] │ ...                                                                          │
+[2026-11-26T19:20:34] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-26T19:20:34] 
+[2026-11-26T19:20:34] Error: AttributeError: module 'plotext' has no attribute 'clear_figure'
+[2026-11-26T19:20:34] Run with --verbose for the full traceback.
+[2026-11-26T19:20:34] exit_code=1

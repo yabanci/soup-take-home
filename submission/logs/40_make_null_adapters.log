@@ -1,0 +1,3 @@
+[2026-11-26T19:21:16] $ ../.venv312/bin/python src/make_null_adapters.py --adapter ./output --zero-out ./ctrl_zero --noise-out ./ctrl_noise
+[2026-11-26T19:21:17] {"lora_B_tensors": 196, "median_trained_B_norm": 0.22710272669792175}
+[2026-11-26T19:21:17] exit_code=0

@@ -1,0 +1,41 @@
+{
+  "mixed_precision": {
+    "cuda": false
+  },
+  "speed": {
+    "cuda": false
+  },
+  "tokenizer": {
+    "eos": [
+      "<|im_end|>",
+      151645
+    ],
+    "pad": [
+      "<|endoftext|>",
+      151643
+    ],
+    "bos": [
+      null,
+      null
+    ],
+    "pad_equals_eos": false,
+    "template_injects_default_system_prompt": true,
+    "rendered_no_system": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "soup_preflight_estimate": {
+    "weights_gb": 3.0,
+    "optimizer_gb": 0.12,
+    "gradients_gb": 0.06,
+    "activations_gb": 0.317,
+    "overhead_gb": 0.65,
+    "total_gb": 4.147
+  },
+  "soup_style_load": {
+    "dtype_when_loaded_like_soup_sft": "torch.float32",
+    "device": "mps:0",
+    "cuda_allocated_gb": null,
+    "param_count": 1543714304,
+    "tie_word_embeddings": true,
+    "config_torch_dtype": "torch.float32"
+  }
+}

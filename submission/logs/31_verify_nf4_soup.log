@@ -1,0 +1,19 @@
+[2026-11-26T19:25:55] $ ../.venv312/bin/python src/verify_nf4.py --base Qwen/Qwen2.5-1.5B-Instruct --merged ./merged --nf4 ./merged-4bit-soup --out results/verify_nf4_soup.json
+[2026-11-26T19:25:58] 28/196 tensors compared
+[2026-11-26T19:25:59] 56/196 tensors compared
+[2026-11-26T19:26:00] 84/196 tensors compared
+[2026-11-26T19:26:02] 112/196 tensors compared
+[2026-11-26T19:26:03] 140/196 tensors compared
+[2026-11-26T19:26:04] 168/196 tensors compared
+[2026-11-26T19:26:05] 196/196 tensors compared
+[2026-11-26T19:26:06] {
+[2026-11-26T19:26:06]  "quantized_tensors": 196,
+[2026-11-26T19:26:06]  "tensors_changed_by_training": 196,
+[2026-11-26T19:26:06]  "cos_surviving_vs_delta_mean": 0.14942781726012425,
+[2026-11-26T19:26:06]  "cos_surviving_vs_delta_min": 0.10396461188793182,
+[2026-11-26T19:26:06]  "surviving_norm_ratio_median": 6.440254211425781,
+[2026-11-26T19:26:06]  "fraction_closer_to_merged": 1.0,
+[2026-11-26T19:26:06]  "fraction_bit_identical_to_requantized_merged": 1.0
+[2026-11-26T19:26:06] }
+[2026-11-26T19:26:06] unquantized: 142 differ: 0
+[2026-11-26T19:26:06] exit_code=0

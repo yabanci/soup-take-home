@@ -1,0 +1,9 @@
+[2026-11-26T19:24:36] $ ../.venv312/bin/python -m mlx_lm convert --hf-path Qwen/Qwen2.5-1.5B-Instruct --mlx-path base_q4 -q --q-bits 4 --q-group-size 64
+[2026-11-26T19:24:37] [INFO] Loading
+[2026-11-26T19:24:37] 
+[2026-11-26T19:24:37] Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-11-26T19:24:37] Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3600.70it/s]
+[2026-11-26T19:24:38] [INFO] Using dtype: bfloat16
+[2026-11-26T19:24:38] [INFO] Quantizing
+[2026-11-26T19:24:38] [INFO] Quantized model with 4.501 bits per weight.
+[2026-11-26T19:24:39] exit_code=0

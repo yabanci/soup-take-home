@@ -1,0 +1,22 @@
+[2026-11-27T06:51:02] $ ~/Projects/learn/soup-ai-engineer-task/.venv312/bin/soup merge --adapter ./output_distill --output ./merged_distill --dtype float16
+[2026-11-27T06:51:02] ╭───────────────────────────────── Merge Plan ─────────────────────────────────╮
+[2026-11-27T06:51:02] │ Adapter: output_distill                                                      │
+[2026-11-27T06:51:02] │ Base:    Qwen/Qwen2.5-1.5B-Instruct                                          │
+[2026-11-27T06:51:02] │ Output:  merged_distill                                                      │
+[2026-11-27T06:51:02] │ Dtype:   float16                                                             │
+[2026-11-27T06:51:02] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-27T06:51:04] Loading base model: Qwen/Qwen2.5-1.5B-Instruct...
+[2026-11-27T06:51:08] Loading LoRA adapter: output_distill...
+[2026-11-27T06:51:08] Merging weights...
+[2026-11-27T06:51:09] Saving merged model to merged_distill...
+[2026-11-27T06:51:10] Saving tokenizer...
+[2026-11-27T06:51:10] ╭────────────────────────────── Merge Complete! ───────────────────────────────╮
+[2026-11-27T06:51:10] │ Output: merged_distill                                                       │
+[2026-11-27T06:51:10] │ Size:   2.9 GB                                                               │
+[2026-11-27T06:51:10] │                                                                              │
+[2026-11-27T06:51:10] │ Next steps:                                                                  │
+[2026-11-27T06:51:10] │   soup chat --model merged_distill                                           │
+[2026-11-27T06:51:10] │   soup push --model merged_distill --repo user/model                         │
+[2026-11-27T06:51:10] │   soup export --model merged_distill --format gguf                           │
+[2026-11-27T06:51:10] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-27T06:51:10] exit_code=0

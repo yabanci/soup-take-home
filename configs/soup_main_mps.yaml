@@ -1,0 +1,23 @@
+base: Qwen/Qwen2.5-1.5B-Instruct
+task: sft
+data:
+  train: ./data/train.jsonl
+  format: chatml
+  val_split: 0.05
+  max_length: 512
+training:
+  epochs: 1
+  lr: 2.0e-4
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  warmup_ratio: 0.05
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  quantization: none
+  gradient_checkpointing: true
+  logging_steps: 2
+  save_steps: 30
+output: ./output
